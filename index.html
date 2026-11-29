@@ -9,20 +9,28 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        /* --- PREMIUM ULTRA UI COLOR PALETTE --- */
+        /* --- IOS LIQUID GLASS ULTRA UI SYSTEM --- */
         :root {
-            --bg-color: #030303; 
-            --card-bg: rgba(20, 20, 20, 0.45);
-            --card-hover: rgba(35, 35, 35, 0.6);
-            --nav-bg: rgba(10, 10, 10, 0.75);
+            --bg-color: #04060c;
+            --glass-bg: rgba(22, 28, 42, 0.42);
+            --glass-bg-elevated: rgba(34, 42, 62, 0.56);
+            --glass-hover: rgba(48, 60, 88, 0.62);
+            --glass-border: rgba(255, 255, 255, 0.16);
+            --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.30), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+            --glass-shadow: 0 14px 36px rgba(0, 0, 0, 0.52), 0 2px 10px rgba(0, 0, 0, 0.35);
+
             --accent-white: #ffffff;
-            --muted-text: #9ca3af;
-            --blue-ios: #0a84ff; 
+            --muted-text: #a6b0c3;
+            --blue-ios: #0a84ff;
+            --liquid-cyan: #29e6ff;
+            --liquid-indigo: #6e7bff;
             --neon-blue: #00f3ff;
-            --neon-red: #ff3b30;
+            --neon-red: #ff453a;
             --neon-orange: #ff9f0a;
-            --neon-white: rgba(255, 255, 255, 0.9);
-            --glass-border: rgba(255, 255, 255, 0.08);
+            --neon-green: #32d74b;
+
+            --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         * {
@@ -35,300 +43,932 @@
 
         body {
             background-color: var(--bg-color);
-            background-image: radial-gradient(circle at 50% 0%, rgba(10, 132, 255, 0.1) 0%, transparent 60%),
-                              radial-gradient(circle at 100% 100%, rgba(255, 49, 49, 0.05) 0%, transparent 50%);
             color: var(--accent-white);
             min-height: 100vh;
             overflow-x: hidden;
-            background-attachment: fixed;
+            position: relative;
         }
 
-        /* --- FAST & SMOOTH RIPPLE --- */
-        .ripple-target {
+        /* Ambient Liquid Glass Refraction Orbs */
+        .liquid-ambient {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 0%, #0d172a 0%, #04060c 72%);
+        }
+
+        .liquid-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(75px);
+            opacity: 0.45;
+            will-change: transform;
+        }
+
+        .orb-1 {
+            width: 340px;
+            height: 340px;
+            top: -90px;
+            left: -70px;
+            background: radial-gradient(circle, rgba(10, 132, 255, 0.65), rgba(41, 230, 255, 0.15) 70%, transparent);
+            animation: liquidDrift1 14s var(--ease-liquid) infinite alternate;
+        }
+
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            top: 28%;
+            right: -90px;
+            background: radial-gradient(circle, rgba(110, 123, 255, 0.48), rgba(10, 132, 255, 0.12) 70%, transparent);
+            animation: liquidDrift2 18s var(--ease-liquid) infinite alternate;
+        }
+
+        .orb-3 {
+            width: 360px;
+            height: 360px;
+            bottom: -110px;
+            left: 15%;
+            background: radial-gradient(circle, rgba(41, 230, 255, 0.34), rgba(255, 159, 10, 0.08) 70%, transparent);
+            animation: liquidDrift3 16s var(--ease-liquid) infinite alternate;
+        }
+
+        @keyframes liquidDrift1 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(45px, 35px) scale(1.12); }
+        }
+        @keyframes liquidDrift2 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-40px, 50px) scale(0.92); }
+        }
+        @keyframes liquidDrift3 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(35px, -35px) scale(1.08); }
+        }
+
+        /* --- LIQUID GLASS INTERACTIVE SURFACE --- */
+        .ripple-target, .liquid-glass {
             position: relative;
             overflow: hidden;
             cursor: pointer;
-            transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.2s;
+            transition:
+                transform 0.32s var(--ease-liquid),
+                background 0.32s var(--ease-liquid),
+                border-color 0.32s var(--ease-liquid),
+                box-shadow 0.32s var(--ease-liquid);
             will-change: transform;
         }
-        .ripple-target:active {
-            transform: scale(0.96);
-            /* ဖိထားရင် အပြာရောင်မပေါ်အောင် ဖြုတ်ထားပါသည် */
+
+        .ripple-target::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(125deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.03) 45%, transparent 75%);
+            opacity: 0.7;
+            pointer-events: none;
+            transition: opacity 0.3s var(--ease-liquid);
         }
-        
+
+        .ripple-target:hover {
+            border-color: rgba(255, 255, 255, 0.28);
+        }
+
+        .ripple-target:active {
+            transform: scale(0.965);
+        }
+
         .white-neon-title {
             color: #ffffff;
-            font-size: 24px;
+            font-size: 21px;
             font-weight: 800;
-            letter-spacing: 1.2px;
+            letter-spacing: 1px;
             text-transform: uppercase;
-            text-shadow: 0 0 10px rgba(255,255,255,0.3), 0 0 20px rgba(255,255,255,0.2);
+            text-shadow: 0 0 14px rgba(41, 230, 255, 0.28), 0 2px 10px rgba(0, 0, 0, 0.5);
         }
 
         .header {
             display: flex;
             align-items: center;
-            padding: 20px;
-            background: rgba(5, 5, 5, 0.6);
-            backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
+            justify-content: space-between;
+            padding: 16px 20px;
+            background: rgba(12, 17, 29, 0.52);
+            backdrop-filter: blur(28px) saturate(185%);
+            -webkit-backdrop-filter: blur(28px) saturate(185%);
             position: sticky;
             top: 0;
             z-index: 1000;
             border-bottom: 1px solid var(--glass-border);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35), var(--glass-highlight);
         }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+
         .logo {
-            width: 48px; height: 48px; border-radius: 14px; object-fit: cover;
-            border: 1px solid rgba(255,255,255,0.2); margin-right: 15px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 255, 255, 0.1);
+            width: 48px;
+            height: 48px;
+            border-radius: 16px;
+            object-fit: cover;
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            margin-right: 14px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), 0 0 22px rgba(41, 230, 255, 0.18);
         }
 
-        /* --- ULTRA FAST WITHOUT BLUR ANIMATIONS --- */
-        .content-section { display: none; padding: 15px 20px; padding-bottom: 140px; }
-        .content-section.active { display: block; animation: fastFadeIn 0.3s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
-        
-        .home-view { display: none; }
-        .home-view.active-view { display: block; animation: fastSlideUp 0.3s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
-
-        @keyframes fastFadeIn { 
-            0% { opacity: 0; } 
-            100% { opacity: 1; } 
-        }
-        @keyframes fastSlideUp { 
-            0% { opacity: 0; transform: translateY(15px); } 
-            100% { opacity: 1; transform: translateY(0); } 
+        .smart-header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: var(--glass-highlight);
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--liquid-cyan);
         }
 
-        /* Product တစ်ခုချင်းစီရဲ့ ဘောင် (Container) */
-        .product-card {
-        display: flex;
-        justify-content: space-between; /* နာမည် နဲ့ ဈေးနှုန်း ကို ဘယ်/ညာ အစွန်ပို့မယ် */
-        align-items: center; /* အပေါ်အောက် အလယ်ညှိမယ် */
-        padding: 12px 15px;
-        background: var(--card-bg);
-        border-radius: 12px;
-        margin-bottom: 8px;
-        width: 100%; /* Mobile screen တစ်ခုလုံး အပြည့်ယူမယ် */
-        box-sizing: border-box;
+        /* --- SMOOTH LIQUID GLASS PAGE TRANSITIONS --- */
+        .content-section {
+            display: none;
+            padding: 18px 20px 145px;
+        }
+        .content-section.active {
+            display: block;
+            animation: liquidPageEnter 0.42s var(--ease-liquid) forwards;
         }
 
-        /* နာမည်စာသား အပိုင်း */
-        .product-name {
-        font-size: 18px; /* စာလုံးကြီးချင်ရင် ဒီဂဏန်းကို တိုးပါ */
-        font-weight: 600;
-        color: #ffffff;
-    
-        /* တစ်ကြောင်းတည်း ဖြစ်စေရန် အဓိကအပိုင်း */
-        white-space: nowrap;       /* စာကို အောက်ကြောင်း ပေးမဆင်းတာ */
-        overflow: hidden;          /* ဘောင်ကျော်ရင် ဖျောက်ထားတာ */
-        text-overflow: ellipsis;   /* စာသား အရမ်းရှည်ရင် အစွန်မှာ ... လေးပေါ်လာတာ */
-    
-        flex: 1;                   /* ကျန်တဲ့နေရာအလွတ်ကို သူက အကုန်ယူမယ် */
-        margin-right: 10px;        /* ဈေးနှုန်းနဲ့ မကပ်အောင် ခြားထားတာ */
+        .home-view {
+            display: none;
+        }
+        .home-view.active-view {
+            display: block;
+            animation: liquidViewSlide 0.38s var(--ease-liquid) forwards;
         }
 
-        /* ဈေးနှုန်း အပိုင်း */
-        .product-price {
-        font-size: 18px;           /* ဈေးနှုန်းကိုလည်း စာလုံးကြီးထားမယ် */
-        font-weight: 700;
-        color: var(--neon-blue);   /* မင်းသုံးထားတဲ့ အပြာရောင် */
-        flex-shrink: 0;            /* ဈေးနှုန်းစာသားကို အနှိပ်စက်မခံဘဲ ပုံမပျက်အောင် ထိန်းတာ */
+        @keyframes liquidPageEnter {
+            0% { opacity: 0; transform: translateY(14px) scale(0.985); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes liquidViewSlide {
+            0% { opacity: 0; transform: translateY(18px) scale(0.975); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .welcome-glass-banner {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.11), rgba(10, 132, 255, 0.08));
+            backdrop-filter: blur(22px) saturate(175%);
+            -webkit-backdrop-filter: blur(22px) saturate(175%);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow), var(--glass-highlight);
+            border-radius: 22px;
+            padding: 16px 18px;
+            margin-bottom: 18px;
         }
 
         .grid-container {
-            display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 15px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 12px;
         }
+
         .grid-3-col {
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 15px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 11px;
+            margin-top: 12px;
         }
-        
+
+        .smart-icon-ring {
+            width: 82px;
+            height: 82px;
+            border-radius: 24px;
+            padding: 3px;
+            margin-bottom: 13px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.36), rgba(41, 230, 255, 0.14), rgba(255, 255, 255, 0.06));
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 18px rgba(41, 230, 255, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.35s var(--ease-spring);
+        }
+
         .cat-card {
-            background: linear-gradient(145deg, rgba(30, 30, 30, 0.5), rgba(15, 15, 15, 0.8));
-            border-radius: 22px; padding: 18px; text-align: center;
-            border: 1px solid var(--glass-border); 
-            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-            display: flex; flex-direction: column; align-items: center; justify-content: center; aspect-ratio: 1/1;
+            background: linear-gradient(155deg, rgba(38, 48, 72, 0.48), rgba(14, 19, 32, 0.65));
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border-radius: 26px;
+            padding: 18px 14px;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow), var(--glass-highlight);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            aspect-ratio: 1 / 1;
         }
+
+        .cat-card:hover .smart-icon-ring {
+            transform: translateY(-4px) scale(1.04);
+        }
+
         .cat-card img {
-            width: 75px; height: 75px; border-radius: 20px; object-fit: cover; margin-bottom: 14px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.05);
+            width: 100%;
+            height: 100%;
+            border-radius: 21px;
+            object-fit: cover;
         }
-        .grid-3-col .cat-card { padding: 12px; border-radius: 18px; }
-        .grid-3-col .cat-card img { width: 55px; height: 55px; border-radius: 16px; margin-bottom: 10px; }
-        .cat-card span { font-size: 13px; font-weight: 600; line-height: 1.4; color: #f3f4f6; }
-        .grid-3-col .cat-card span { font-size: 11px; }
+
+        .grid-3-col .cat-card {
+            padding: 12px 8px;
+            border-radius: 22px;
+        }
+
+        .grid-3-col .smart-icon-ring {
+            width: 60px;
+            height: 60px;
+            border-radius: 19px;
+            margin-bottom: 9px;
+        }
+
+        .grid-3-col .cat-card img {
+            border-radius: 16px;
+        }
+
+        .cat-card span {
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.38;
+            color: #f8fafc;
+            letter-spacing: 0.2px;
+        }
+
+        .grid-3-col .cat-card span {
+            font-size: 11px;
+        }
 
         .back-btn {
-            display: inline-flex; align-items: center; padding: 10px 20px;
-            background: rgba(255, 255, 255, 0.05); color: #fff; border-radius: 30px;
-            font-size: 13px; font-weight: 600; margin-bottom: 25px; border: 1px solid var(--glass-border);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.09);
+            backdrop-filter: blur(20px) saturate(170%);
+            -webkit-backdrop-filter: blur(20px) saturate(170%);
+            color: #fff;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35), var(--glass-highlight);
+            letter-spacing: 0.4px;
         }
-        .back-btn i { margin-right: 8px; color: var(--blue-ios); font-size: 14px; }
+
+        .back-btn i {
+            margin-right: 8px;
+            color: var(--liquid-cyan);
+            font-size: 13px;
+        }
 
         .midnight-black-title {
-            background: linear-gradient(135deg, #1f1f1f 0%, #0a0a0a 100%); color: #fff;
-            text-align: center; padding: 18px; border-radius: 18px;
-            font-size: 15px; font-weight: 700; margin-bottom: 20px;
-            border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-            letter-spacing: 0.5px; text-transform: uppercase;
+            background: linear-gradient(135deg, rgba(44, 56, 84, 0.55), rgba(14, 19, 31, 0.75));
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            color: #fff;
+            text-align: center;
+            padding: 17px 18px;
+            border-radius: 22px;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow), var(--glass-highlight);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
         }
-        
+
         .danger-note-block {
-            background: linear-gradient(90deg, rgba(255,59,48,0.15), rgba(255,59,48,0.02)); 
-            color: #ff6b6b; border-left: 4px solid var(--neon-red); 
-            padding: 16px; border-radius: 14px; font-size: 13px; font-weight: 500; 
-            margin-bottom: 20px; line-height: 1.6; display: flex; gap: 12px; align-items: flex-start;
+            background: linear-gradient(135deg, rgba(255, 69, 58, 0.18), rgba(20, 24, 36, 0.58));
+            backdrop-filter: blur(22px) saturate(170%);
+            -webkit-backdrop-filter: blur(22px) saturate(170%);
+            color: #ffd6d3;
+            border: 1px solid rgba(255, 69, 58, 0.28);
+            border-left: 4px solid var(--neon-red);
+            padding: 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 18px;
+            line-height: 1.65;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            box-shadow: var(--glass-shadow), var(--glass-highlight);
         }
-        
+
         .critical-note-block {
-            background: linear-gradient(90deg, rgba(255,159,10,0.2), rgba(255,159,10,0.05)); 
-            border: 1px solid rgba(255,159,10,0.3); border-left: 5px solid var(--neon-orange);
-            padding: 16px; border-radius: 14px; margin-bottom: 15px;
+            background: linear-gradient(135deg, rgba(255, 159, 10, 0.2), rgba(20, 24, 36, 0.62));
+            backdrop-filter: blur(22px) saturate(175%);
+            -webkit-backdrop-filter: blur(22px) saturate(175%);
+            border: 1px solid rgba(255, 159, 10, 0.34);
+            border-left: 5px solid var(--neon-orange);
+            padding: 17px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--glass-shadow), var(--glass-highlight);
         }
-        .critical-note-block .n-title { color: var(--neon-orange); font-weight: 800; font-size: 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
-        .critical-note-block ul { color: #f3f4f6; font-size: 13px; padding-left: 22px; line-height: 1.8; font-weight: 500; }
 
-        @keyframes pulseTime { 0% { opacity: 0.6; transform: scale(0.95); } 50% { opacity: 1; transform: scale(1.05); } 100% { opacity: 0.6; transform: scale(0.95); } }
+        .critical-note-block .n-title {
+            color: var(--neon-orange);
+            font-weight: 800;
+            font-size: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
 
-        /* --- PRICE LIST CARDS --- */
-        .price-list-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+        .critical-note-block ul {
+            color: #f8fafc;
+            font-size: 13px;
+            padding-left: 22px;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+
+        @keyframes pulseTime {
+            0% { opacity: 0.65; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1.08); }
+            100% { opacity: 0.65; transform: scale(0.95); }
+        }
+
+        /* --- LIQUID GLASS PRICE LIST CARDS --- */
+        .price-list-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
         .price-card {
-            background: linear-gradient(145deg, #161616, #0d0d0d); 
-            border-radius: 18px; padding: 18px 12px; display: flex; flex-direction: column;
-            align-items: center; justify-content: center; border: 1px solid rgba(255, 255, 255, 0.06);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4); text-align: center; transition: 0.2s;
-        }
-        /* ဖိထားစဉ် အပြာရောင်မပြောင်းအောင် ဖြုတ်ထားသည် */
-        .price-card img, .price-card .emoji-icon { 
-            width: 55px !important; height: 55px !important; object-fit: contain; margin-bottom: 12px; 
-        }
-        .price-card .p-amt { font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 8px; }
-        .price-card .p-cost { 
-            font-size: 13px; color: #fff; font-weight: 700; background: linear-gradient(90deg, #0a84ff, #00f3ff);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            padding: 4px 10px; border-radius: 8px; border: 1px solid rgba(10,132,255,0.3);
+            background: linear-gradient(155deg, rgba(36, 46, 68, 0.45), rgba(13, 17, 29, 0.68));
+            backdrop-filter: blur(22px) saturate(175%);
+            -webkit-backdrop-filter: blur(22px) saturate(175%);
+            border-radius: 22px;
+            padding: 18px 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow), var(--glass-highlight);
+            text-align: center;
         }
 
-        .horizontal-list { display: flex; flex-direction: column; gap: 12px; margin-top: 15px; }
+        .price-card img,
+        .price-card .emoji-icon {
+            width: 56px !important;
+            height: 56px !important;
+            object-fit: contain;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+        }
+
+        .price-card .p-amt {
+            font-size: 13px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .price-card .p-cost {
+            font-size: 13px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #4da3ff, #29e6ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            padding: 5px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(41, 230, 255, 0.28);
+            background-color: rgba(10, 132, 255, 0.08);
+        }
+
+        .horizontal-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
         .horizontal-card {
-            display: flex; justify-content: space-between; align-items: center;
-            background: linear-gradient(135deg, rgba(25,25,25,0.8) 0%, rgba(10,10,10,0.95) 100%);
-            padding: 18px 20px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.08);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.5); transition: 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(36, 46, 68, 0.52), rgba(13, 17, 29, 0.72));
+            backdrop-filter: blur(22px) saturate(175%);
+            -webkit-backdrop-filter: blur(22px) saturate(175%);
+            padding: 17px 18px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow), var(--glass-highlight);
         }
+
         .horizontal-card .h-title {
-            color: #ffffff; font-size: 13px; font-weight: 600; flex: 1; padding-right: 10px; line-height: 1.5;
-            display: flex; align-items: center; flex-wrap: wrap; gap: 4px;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
+            flex: 1;
+            padding-right: 10px;
+            line-height: 1.5;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px;
         }
+
         .horizontal-card .h-price {
-            background: rgba(0, 243, 255, 0.1); color: var(--neon-blue); font-size: 14px; font-weight: 800;
-            padding: 8px 14px; border-radius: 12px; border: 1px solid rgba(0, 243, 255, 0.3); white-space: nowrap;
+            background: linear-gradient(135deg, rgba(41, 230, 255, 0.18), rgba(10, 132, 255, 0.14));
+            color: var(--liquid-cyan);
+            font-size: 13.5px;
+            font-weight: 800;
+            padding: 8px 14px;
+            border-radius: 14px;
+            border: 1px solid rgba(41, 230, 255, 0.34);
+            box-shadow: var(--glass-highlight);
+            white-space: nowrap;
         }
 
         .banner-card {
-            width: 100%; border-radius: 20px; overflow: hidden; background: #111;
-            border: 1px solid var(--glass-border); box-shadow: 0 10px 30px rgba(0,0,0,0.7); margin-bottom: 20px;
+            width: 100%;
+            border-radius: 24px;
+            overflow: hidden;
+            background: rgba(16, 22, 36, 0.55);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow), var(--glass-highlight);
+            margin-bottom: 20px;
         }
-        .banner-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; border-bottom: 1px solid rgba(255,255,255,0.1); }
+
+        .banner-card img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
         .banner-card .b-title {
-            padding: 15px; text-align: center; font-size: 15px; font-weight: 700; color: #fff;
-            background: linear-gradient(180deg, rgba(20,20,20,0.8) 0%, rgba(5,5,5,1) 100%);
-            text-transform: uppercase; letter-spacing: 0.5px;
+            padding: 16px;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(8, 12, 20, 0.72));
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
+
         .buy-now-btn {
-            background: linear-gradient(90deg, #ffcc00, #ff9f0a); color: #000;
-            padding: 10px 24px; border-radius: 12px; font-weight: 800; display: inline-block;
-            margin-top: 12px; font-size: 14px; text-transform: uppercase; box-shadow: 0 4px 15px rgba(255, 204, 0, 0.4);
+            background: linear-gradient(135deg, #ffd60a, #ff9f0a);
+            color: #090c14;
+            padding: 10px 26px;
+            border-radius: 999px;
+            font-weight: 800;
+            display: inline-block;
+            margin-top: 12px;
+            font-size: 13.5px;
+            text-transform: uppercase;
+            box-shadow: 0 8px 22px rgba(255, 159, 10, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.65);
         }
 
         .bot-link-btn {
-            background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)); 
-            color: white; text-align: center; padding: 18px; border-radius: 18px; font-size: 14px; font-weight: 600;
-            margin-top: 25px; border: 1px solid var(--glass-border); display: block; text-decoration: none;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.4); 
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(10, 132, 255, 0.12));
+            backdrop-filter: blur(22px) saturate(175%);
+            -webkit-backdrop-filter: blur(22px) saturate(175%);
+            color: white;
+            text-align: center;
+            padding: 18px;
+            border-radius: 22px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 24px;
+            border: 1px solid var(--glass-border);
+            display: block;
+            text-decoration: none;
+            box-shadow: var(--glass-shadow), var(--glass-highlight);
         }
-        .bot-link-btn span { color: var(--neon-blue); font-weight: 800; }
 
-        .emoji-icon { font-size: 34px; margin-right: 12px; display: inline-block; animation: floatBounce 3s infinite ease-in-out; }
-        @keyframes floatBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+        .bot-link-btn span {
+            color: var(--liquid-cyan);
+            font-weight: 800;
+        }
 
-        /* Small Godhuman Icon CSS */
+        .emoji-icon {
+            font-size: 34px;
+            display: inline-flex !important;
+            align-items: center;
+            justify-content: center;
+            animation: floatBounce 3.2s var(--ease-liquid) infinite;
+        }
+
+        @keyframes floatBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
         .small-gh-icon {
-            width: 22px; height: 22px; border-radius: 4px; object-fit: cover; vertical-align: middle;
-            border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 0 5px rgba(255,255,255,0.2);
-            margin: 0 4px; display: inline-block;
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            object-fit: cover;
+            vertical-align: middle;
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            box-shadow: 0 0 8px rgba(41, 230, 255, 0.25);
+            margin: 0 3px;
+            display: inline-block;
         }
 
         .pay-card {
-            background: linear-gradient(145deg, rgba(30,30,30,0.6), rgba(10,10,10,0.8)); border-radius: 20px; padding: 18px; margin-bottom: 15px;
-            display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--glass-border);
+            background: linear-gradient(135deg, rgba(36, 46, 68, 0.52), rgba(13, 17, 29, 0.72));
+            backdrop-filter: blur(22px) saturate(175%);
+            -webkit-backdrop-filter: blur(22px) saturate(175%);
+            border-radius: 22px;
+            padding: 16px 18px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow), var(--glass-highlight);
         }
-        .pay-logo-mini { width: 45px; height: 45px; border-radius: 12px; margin-right: 16px; object-fit: contain; }
-        .pay-num { font-weight: 800; font-size: 16px; letter-spacing: 0.8px; color: #fff; }
-        .pay-name { font-size: 12px; color: var(--muted-text); font-weight: 500; margin-top: 4px; }
-        .copy-text { font-size: 12px; color: var(--blue-ios); font-weight: 700; text-transform: uppercase; background: rgba(10,132,255,0.15); padding: 8px 16px; border-radius: 10px; border: 1px solid rgba(10,132,255,0.2); }
 
-        .bottom-nav {
-            position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 420px;
-            height: 75px; background: rgba(15, 15, 15, 0.9); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-            border-radius: 35px; display: flex; justify-content: space-around; align-items: center; border: 1px solid rgba(255,255,255,0.12); 
-            z-index: 2000; box-shadow: 0 15px 40px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.1);
+        .pay-logo-mini {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            margin-right: 15px;
+            object-fit: contain;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
         }
-        .nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 70px; height: 100%; cursor: pointer; position: relative; }
-        .nav-item i { font-size: 22px; color: #6b7280; transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1); }
-        .nav-item span { font-size: 11px; color: #6b7280; opacity: 0; transform: translateY(12px); transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1); position: absolute; bottom: 12px; font-weight: 700;}
-        
-        .nav-item.active i { transform: translateY(-14px); color: var(--blue-ios); filter: drop-shadow(0 0 10px rgba(10,132,255,0.6)); font-size: 24px; }
-        .nav-item.active span { opacity: 1; transform: translateY(0); color: #fff; }
+
+        .pay-num {
+            font-weight: 800;
+            font-size: 16px;
+            letter-spacing: 0.7px;
+            color: #fff;
+        }
+
+        .pay-name {
+            font-size: 12px;
+            color: var(--muted-text);
+            font-weight: 500;
+            margin-top: 3px;
+        }
+
+        .copy-text {
+            font-size: 12px;
+            color: var(--liquid-cyan);
+            font-weight: 700;
+            text-transform: uppercase;
+            background: rgba(10, 132, 255, 0.18);
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(41, 230, 255, 0.3);
+            box-shadow: var(--glass-highlight);
+            transition: all 0.25s var(--ease-liquid);
+        }
+
+        /* --- SELECTED ITEMS CART BOX ABOVE CRITICAL NOTE --- */
+        #selected-items-section {
+            background: linear-gradient(145deg, rgba(41, 230, 255, 0.12), rgba(20, 28, 46, 0.65));
+            backdrop-filter: blur(26px) saturate(185%);
+            -webkit-backdrop-filter: blur(26px) saturate(185%);
+            border: 1px solid rgba(41, 230, 255, 0.32);
+            border-radius: 24px;
+            padding: 18px;
+            margin: 18px 0;
+            box-shadow: var(--glass-shadow), var(--glass-highlight);
+            animation: liquidViewSlide 0.35s var(--ease-liquid);
+        }
+
+        .selected-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .selected-header-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .selected-count-pill {
+            background: linear-gradient(135deg, #0a84ff, #29e6ff);
+            color: #050811;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .clear-all-btn {
+            background: rgba(255, 69, 58, 0.16);
+            color: #ff7b72;
+            border: 1px solid rgba(255, 69, 58, 0.35);
+            border-radius: 999px;
+            padding: 5px 11px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s var(--ease-liquid);
+        }
+
+        .clear-all-btn:active {
+            transform: scale(0.94);
+        }
+
+        .selected-item-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: rgba(10, 15, 26, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            box-shadow: var(--glass-highlight);
+        }
+
+        .selected-item-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .selected-item-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.4;
+            word-break: break-word;
+        }
+
+        .selected-item-sub {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--liquid-cyan);
+            margin-top: 3px;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .qty-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 9px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s var(--ease-liquid);
+        }
+
+        .qty-btn:active {
+            transform: scale(0.9);
+        }
+
+        .qty-num {
+            min-width: 22px;
+            text-align: center;
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .remove-item-x {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 69, 58, 0.45);
+            background: linear-gradient(135deg, rgba(255, 69, 58, 0.35), rgba(255, 69, 58, 0.15));
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 800;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(255, 69, 58, 0.3);
+            transition: all 0.25s var(--ease-spring);
+        }
+
+        .remove-item-x:hover {
+            background: var(--neon-red);
+            transform: scale(1.08);
+        }
+
+        .remove-item-x:active {
+            transform: scale(0.9);
+        }
+
+        .selected-total-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.18);
+            font-size: 13.5px;
+            font-weight: 700;
+        }
+
+        .selected-total-price {
+            font-size: 15px;
+            font-weight: 800;
+            color: #ffd60a;
+            text-shadow: 0 0 12px rgba(255, 214, 10, 0.3);
+        }
+
+        /* --- IOS LIQUID GLASS BOTTOM NAVIGATION --- */
+        .bottom-nav {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 420px;
+            height: 76px;
+            padding: 6px;
+            background: rgba(16, 22, 36, 0.58);
+            backdrop-filter: blur(30px) saturate(195%);
+            -webkit-backdrop-filter: blur(30px) saturate(195%);
+            border-radius: 999px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            z-index: 2000;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), var(--glass-highlight);
+        }
+
+        .nav-pill-indicator {
+            position: absolute;
+            top: 6px;
+            bottom: 6px;
+            left: 6px;
+            width: calc((100% - 12px) / 3);
+            border-radius: 999px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(41, 230, 255, 0.14), rgba(10, 132, 255, 0.12));
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            box-shadow: 0 6px 20px rgba(10, 132, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+            transition: transform 0.45s var(--ease-spring);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+            border-radius: 999px;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            color: #94a3b8;
+            transition: all 0.38s var(--ease-spring);
+        }
+
+        .nav-item span {
+            font-size: 11px;
+            color: #94a3b8;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.35s var(--ease-liquid);
+            position: absolute;
+            bottom: 10px;
+            font-weight: 700;
+        }
+
+        .nav-item.active i {
+            transform: translateY(-11px) scale(1.06);
+            color: var(--liquid-cyan);
+            filter: drop-shadow(0 0 12px rgba(41, 230, 255, 0.65));
+        }
+
+        .nav-item.active span {
+            opacity: 1;
+            transform: translateY(0);
+            color: #ffffff;
+        }
     </style>
 </head>
 <body>
- 
-    <div id="ads-modal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 9999; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: 0.3s cubic-bezier(0.25, 1, 0.5, 1);">
-        <div style="background: #111; width: 85%; max-width: 360px; border-radius: 24px; padding: 20px; text-align: center; border: 1px solid rgba(255,255,255,0.1); transform: scale(0.9); transition: 0.3s cubic-bezier(0.25, 1, 0.5, 1); box-shadow: 0 20px 50px rgba(0,0,0,0.8);">
-            <img src="https://i.ibb.co/NnVZXJbb/Picsart-26-04-05-01-54-47-621.jpg" alt="Ads" style="width: 100%; border-radius: 16px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.05);">
-            <button id="ads-btn" disabled style="width: 100%; background: #333; color: #888; border: none; padding: 16px; border-radius: 16px; font-size: 15px; font-weight: 700; cursor: not-allowed; transition: 0.3s;">
+    <!-- Liquid Glass Ambient Background -->
+    <div class="liquid-ambient">
+        <div class="liquid-orb orb-1"></div>
+        <div class="liquid-orb orb-2"></div>
+        <div class="liquid-orb orb-3"></div>
+    </div>
+
+    <!-- Ads Modal -->
+    <div id="ads-modal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(3, 6, 12, 0.78); backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px); z-index: 9999; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);">
+        <div style="background: linear-gradient(155deg, rgba(34, 44, 68, 0.65), rgba(12, 16, 28, 0.85)); backdrop-filter: blur(30px) saturate(185%); -webkit-backdrop-filter: blur(30px) saturate(185%); width: 86%; max-width: 360px; border-radius: 28px; padding: 20px; text-align: center; border: 1px solid rgba(255, 255, 255, 0.22); transform: scale(0.92); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.32);">
+            <img src="https://i.ibb.co/NnVZXJbb/Picsart-26-04-05-01-54-47-621.jpg" alt="Ads" style="width: 100%; border-radius: 18px; margin-bottom: 18px; border: 1px solid rgba(255, 255, 255, 0.16); object-fit: cover;">
+            <button id="ads-btn" disabled style="width: 100%; background: rgba(255, 255, 255, 0.1); color: #94a3b8; border: 1px solid rgba(255, 255, 255, 0.12); padding: 15px; border-radius: 18px; font-size: 15px; font-weight: 700; cursor: not-allowed; transition: all 0.3s ease;">
                 စောင့်ပါ (5)
             </button>
         </div>
     </div>
 
+    <!-- Header -->
     <header class="header">
-        <img src="https://i.ibb.co/XvPdKky/IMG-20260329-012454-453.jpg" class="logo">
-        <h1 class="title white-neon-title">KINNARA MARKET</h1>
+        <div class="header-left">
+            <img src="https://i.ibb.co/XvPdKky/IMG-20260329-012454-453.jpg" alt="Kinnara Market Logo" class="logo">
+            <h1 class="title white-neon-title">KINNARA MARKET</h1>
+        </div>
+        <div class="smart-header-badge">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>Glass UI</span>
+        </div>
     </header>
 
+    <!-- HOME TAB -->
     <main id="home-tab" class="content-section active">
-        
         <div id="home-main" class="home-view active-view">
-            <div style="font-size: 15px; font-weight: 600; margin-bottom: 5px; color: white;">Welcome To Kinnara Market</div>
-            <p style="font-size: 12px; color: var(--muted-text); margin-bottom: 20px; font-weight: 500;">စျေးနှုန်းများကို အောက်ပါအကွက်များတွင်နှိပ်၍ ကြည့်ရှုနိုင်ပါသည်။</p>
+            <div class="welcome-glass-banner">
+                <div style="font-size: 15.5px; font-weight: 700; margin-bottom: 4px; color: #ffffff; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-sparkles" style="color: var(--liquid-cyan);"></i>
+                    <span>Welcome To Kinnara Market</span>
+                </div>
+                <p style="font-size: 12px; color: var(--muted-text); font-weight: 500;">ဈေးနှုန်းများကို အောက်ပါအကွက်များတွင်နှိပ်၍ ကြည့်ရှုနိုင်ပါသည်။</p>
+            </div>
             
             <div class="grid-container">
                 <div class="cat-card ripple-target" onclick="showView('home-games')">
-                    <img src="https://i.ibb.co/ZpF5cMFP/unnamed-3.png" alt="Games">
+                    <div class="smart-icon-ring">
+                        <img src="https://i.ibb.co/ZpF5cMFP/unnamed-3.png" alt="Games">
+                    </div>
                     <span>Games</span>
                 </div>
                 <div class="cat-card ripple-target" onclick="showView('tg-main')">
-                    <img src="https://i.ibb.co/0R5TS4bC/telegram-6896827-1280-1.png" alt="Telegram Services">
+                    <div class="smart-icon-ring">
+                        <img src="https://i.ibb.co/0R5TS4bC/telegram-6896827-1280-1.png" alt="Telegram Services">
+                    </div>
                     <span>Telegram Services</span>
                 </div>
                 <div class="cat-card ripple-target" onclick="showView('social-media')">
-                    <img src="https://i.ibb.co/bM6wc6mS/social-media-icons-stockcake.jpg" alt="Social Media">
+                    <div class="smart-icon-ring">
+                        <img src="https://i.ibb.co/bM6wc6mS/social-media-icons-stockcake.jpg" alt="Social Media">
+                    </div>
                     <span>Social Media</span>
                 </div>
                 <div class="cat-card ripple-target" onclick="showView('blox-fruit-main')">
-                    <img src="https://i.ibb.co/nMv35P6P/3df966086cc3ba57cdd3ac50bb071bd3.jpg" alt="Blox Fruit">
+                    <div class="smart-icon-ring">
+                        <img src="https://i.ibb.co/nMv35P6P/3df966086cc3ba57cdd3ac50bb071bd3.jpg" alt="Blox Fruit">
+                    </div>
                     <span>Blox Fruit Random<br>Accounts</span>
                 </div>
             </div>
         </div>
 
+        <!-- BLOX FRUIT MAIN -->
         <div id="blox-fruit-main" class="home-view">
             <div class="back-btn ripple-target" onclick="showView('home-main')"><i class="fa-solid fa-arrow-left"></i> နောက်သို့</div>
-            <div class="midnight-black-title" style="margin-bottom: 25px;"><i class="fa-solid fa-gamepad" style="color: var(--neon-blue);"></i> Blox Fruit Accounts</div>
+            <div class="midnight-black-title" style="margin-bottom: 22px;"><i class="fa-solid fa-gamepad" style="color: var(--liquid-cyan);"></i> Blox Fruit Accounts</div>
             
             <div class="banner-card ripple-target" onclick="showView('blox-mythical-list')">
                 <img src="https://i.ibb.co/NgBw3Bqm/file-000000004ef0720bab7df91c3c65fa12.png" alt="Mythical Accounts">
@@ -347,310 +987,224 @@
             </div>
         </div>
 
+        <!-- BLOX MYTHICAL LIST -->
         <div id="blox-mythical-list" class="home-view">
             <div class="back-btn ripple-target" onclick="showView('blox-fruit-main')"><i class="fa-solid fa-arrow-left"></i> နောက်သို့</div>
             <div class="midnight-black-title" style="font-size: 13px; padding: 15px;">Mythical Fruit 100% + Level Max + God Human Accounts</div>
             
-            <div class="danger-note-block" style="border-left-color: var(--neon-blue); background: linear-gradient(90deg, rgba(0,243,255,0.15), rgba(0,243,255,0.02));">
-                <i class="fa-solid fa-circle-info" style="color: var(--neon-blue);"></i>
+            <div class="danger-note-block" style="border-left-color: var(--liquid-cyan); border-color: rgba(41, 230, 255, 0.28); background: linear-gradient(135deg, rgba(41, 230, 255, 0.16), rgba(16, 22, 36, 0.62));">
+                <i class="fa-solid fa-circle-info" style="color: var(--liquid-cyan); font-size: 16px; margin-top: 2px;"></i>
                 <div>
-                    <span style="color: #e0e0e0;">Account ဝယ်ယူပြီးပါက Password တန်းချိန်းပေးပါရန်!</span>
+                    <span style="color: #f1f5f9;">Account ဝယ်ယူပြီးပါက Password တန်းချိန်းပေးပါရန်!</span>
                     <div style="margin-top: 10px; color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 8px;">
-                        <i class="fa-solid fa-hourglass-half" style="color: var(--neon-blue); animation: pulseTime 1.5s infinite;"></i> ကြာချိန်: 5 မိနစ် ကနေ 10 မိနစ်ကြား
+                        <i class="fa-solid fa-hourglass-half" style="color: var(--liquid-cyan); animation: pulseTime 1.5s infinite;"></i> ကြာချိန်: 5 မိနစ် ကနေ 10 မိနစ်ကြား
                     </div>
                 </div>
             </div>
 
-            <div class="horizontal-list">
-                <script>
-                    const ghIconHTML = '<img src="https://i.ibb.co/n8LPWL06/is-godhuman-even-good-v0-ovttx5v7fs4f1-1775764911122edit.jpg" class="small-gh-icon">';
-                    const bloxPrices1 = [
-                        {desc: `1 Mythical + Lv Max +${ghIconHTML}`, cost: "1,500Ks"},
-                        {desc: `2 Mythical + Lv Max +${ghIconHTML}`, cost: "1,800Ks"},
-                        {desc: `3 Mythical + Lv Max +${ghIconHTML}`, cost: "2,500Ks"},
-                        {desc: `5 Mythical + Lv Max +${ghIconHTML}`, cost: "4,500Ks"},
-                        {desc: `6 Mythical + Lv Max +${ghIconHTML}`, cost: "5,400Ks"},
-                        {desc: `8 Mythical + Lv Max +${ghIconHTML}`, cost: "7,500Ks"},
-                        {desc: `9 Mythical + Lv Max +${ghIconHTML}`, cost: "9,000Ks"},
-                        {desc: `10 Mythical + Lv Max +${ghIconHTML}`, cost: "11,000Ks"},
-                        {desc: `11 Mythical + Lv Max +${ghIconHTML} + (secret-items)`, cost: "21,500Ks"}
-                    ];
-                    bloxPrices1.forEach(item => {
-                        document.write(`
-                            <div class="horizontal-card ripple-target" onclick="goToPayment()">
-                                <div class=style="color: #ff3b30; margin-right: 8px;"></i> ${item.desc}</div>
-                                <div class="h-price">${item.cost}</div>
-                            </div>
-                        `);
-                    });
-                </script>
-            </div>
+            <div class="horizontal-list" id="blox-mythical-container"></div>
         </div>
 
+        <!-- BLOX OTHER LIST -->
         <div id="blox-other-list" class="home-view">
             <div class="back-btn ripple-target" onclick="showView('blox-fruit-main')"><i class="fa-solid fa-arrow-left"></i> နောက်သို့</div>
             <div class="midnight-black-title" style="font-size: 13px; padding: 15px;">BF Other Random Accounts <span style="color: var(--neon-orange);">(Premium)</span></div>
             
-            <div class="danger-note-block" style="border-left-color: var(--neon-orange); background: linear-gradient(90deg, rgba(255,159,10,0.15), rgba(255,159,10,0.02));">
+            <div class="danger-note-block" style="border-left-color: var(--neon-orange); border-color: rgba(255, 159, 10, 0.28); background: linear-gradient(135deg, rgba(255, 159, 10, 0.16), rgba(16, 22, 36, 0.62));">
+                <i class="fa-solid fa-shield-halved" style="color: var(--neon-orange); font-size: 16px; margin-top: 2px;"></i>
                 <div>
-                    <span style="color: #e0e0e0;">Note: Account ဝယ်ယူပြီးပါက Password တန်းချိန်းပေးပါရန်!</span>
+                    <span style="color: #f1f5f9;">Note: Account ဝယ်ယူပြီးပါက Password တန်းချိန်းပေးပါရန်!</span>
                     <div style="margin-top: 10px; color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 8px;">
                         <i class="fa-solid fa-hourglass-half" style="color: var(--neon-orange); animation: pulseTime 1.5s infinite;"></i> ကြာချိန်: 10 မိနစ် ကနေ 15 မိနစ်ကြား
                     </div>
                 </div>
             </div>
 
-            <div class="horizontal-list">
-                <script>
-                    const otherPrices = [
-                        {desc: `Cyborg FG + CDK + Soul Guitar 80% + GodHuman`, cost: "5,500Ks"},
-                        {desc: `Ghoul FG + CDK + Soul Guitar 80% + GodHuman`, cost: "5,500Ks"},
-                        {desc: `Shark FG + CDK + Soul Guitar 80% + GodHuman`, cost: "5,500Ks"},
-                        {desc: `Angel FG + CDK + Soul Guitar 95% + GodHuman`, cost: "5,500Ks"},
-                        {desc: `Random Race FG + GodHuman + CDK `, cost: "5,500Ks"},
-                        {desc: `CDK + GodHuman + Soul Guitar + MM Random`, cost: "3,500Ks"},
-                        {desc: `CDK + GodHuman`, cost: "2,500Ks"}
-                    ];
-                    otherPrices.forEach(item => {
-                        document.write(`
-                            <div class="horizontal-card ripple-target" onclick="goToPayment()">
-                                <div class=style="color: #ff3b30; margin-right: 8px;"></i> ${item.desc}</div>
-                                <div class="h-price">${item.cost}</div>
-                            </div>
-                        `);
-                    });
-                </script>
-            </div>
+            <div class="horizontal-list" id="blox-other-container"></div>
         </div>
 
+        <!-- GAMES MAIN -->
         <div id="home-games" class="home-view">
             <div class="back-btn ripple-target" onclick="showView('home-main')"><i class="fa-solid fa-arrow-left"></i> နောက်သို့</div>
             <div class="grid-container">
                 <div class="cat-card ripple-target" onclick="showView('mlbb-prices')">
-                    <img src="https://i.ibb.co/fdJL3mhk/images-5.jpg" alt="MLBB">
+                    <div class="smart-icon-ring">
+                        <img src="https://i.ibb.co/fdJL3mhk/images-5.jpg" alt="MLBB">
+                    </div>
                     <span>Mobile Legends</span>
                 </div>
                 <div class="cat-card ripple-target" onclick="showView('pubg-prices')">
-                    <img src="https://i.ibb.co/NdswyPtp/images-6.jpg" alt="PUBG">
+                    <div class="smart-icon-ring">
+                        <img src="https://i.ibb.co/NdswyPtp/images-6.jpg" alt="PUBG">
+                    </div>
                     <span>PUBG Mobile</span>
                 </div>
             </div>
         </div>
 
+        <!-- MLBB PRICES -->
         <div id="mlbb-prices" class="home-view">
             <div class="back-btn ripple-target" onclick="showView('home-games')"><i class="fa-solid fa-arrow-left"></i> နောက်သို့</div>
             <div class="midnight-black-title">Mobile Legends Diamonds</div>
-             <div class="danger-note-block">
-                <i class="fa-solid fa-triangle-exclamation"></i> 
+            <div class="danger-note-block">
+                <i class="fa-solid fa-triangle-exclamation" style="color: var(--neon-red); font-size: 16px; margin-top: 2px;"></i> 
                 <div>
-                    <span style="color: #e0e0e0;">Note: MLBB Dia ဝယ်ယူသည့်အခါ မိမိ In Game ID|Sever ID ကို Description တွင် ရေးပြီးပို့ပေးရန်!</span>
+                    <span style="color: #f1f5f9;">Note: MLBB Dia ဝယ်ယူသည့်အခါ မိမိ In Game ID | Server ID ကို Description တွင် ရေးပြီးပို့ပေးရန်!</span>
                     <div style="margin-top: 10px; color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 8px;">
-                        <i class="fa-solid fa-hourglass-half" style="color: #ffcc00; animation: pulseTime 1.5s infinite;"></i> ကြာချိန်: 5 မိနစ်ကနေ 10မိနစ် ကြား
+                        <i class="fa-solid fa-hourglass-half" style="color: #ffd60a; animation: pulseTime 1.5s infinite;"></i> ကြာချိန်: 5 မိနစ်ကနေ 10 မိနစ် ကြား
                     </div>
                 </div>
             </div>
-            <div class="price-list-container">
-                <div class="price-card ripple-target" style="grid-column: span 2;" onclick="goToPayment()">
-                    <img src="https://i.ibb.co/rnJZC3H/file-000000002d4471faaf3a21cca0e5c27d.png" alt="WP" style="width: 60px!important; height:60px!important;">
+            <div class="price-list-container" id="mlbb-container">
+                <div class="price-card ripple-target" style="grid-column: span 2;" onclick="selectItemAndGoPayment('MLBB Weekly Pass', '6,550 Ks')">
+                    <img src="https://i.ibb.co/rnJZC3H/file-000000002d4471faaf3a21cca0e5c27d.png" alt="WP" style="width: 62px !important; height: 62px !important;">
                     <div class="p-amt">Weekly Pass</div>
                     <div class="p-cost" style="font-size: 14px;">6,550 Ks</div>
                 </div>
-                <script>
-                    const mlbbPrices = [
-                        {d: "11", p: "1,000"}, {d: "22", p: "1,800"}, {d: "33", p: "2,700"},
-                        {d: "44", p: "3,700"}, {d: "86", p: "5,400"}, {d: "172", p: "10,900"},
-                        {d: "257", p: "15,700"}, {d: "343", p: "21,500"}, {d: "429", p: "26,450"},
-                        {d: "515", p: "31,850"}, {d: "600", p: "36,700"}, {d: "706", p: "42,550"},
-                        {d: "878", p: "53,300"}, {d: "963", p: "58,200"}
-                    ];
-                    mlbbPrices.forEach(item => {
-                        document.write(`
-                            <div class="price-card ripple-target" onclick="goToPayment()">
-                                <img src="https://i.ibb.co/PsgwwtMg/file-00000000d23471fabfdffe8f6a1ae135.png" alt="Dia">
-                                <div class="p-amt">Dia ${item.d}</div>
-                                <div class="p-cost">${item.p} Ks</div>
-                            </div>
-                        `);
-                    });
-                </script>
             </div>
             <a href="https://t.me/KinnaraMarket_bot" target="_blank" class="bot-link-btn ripple-target">
                 Other Amount Bot ကိုမေးရန် <span>[နှိပ်ပါ]</span>
             </a>
         </div>
 
+        <!-- PUBG PRICES -->
         <div id="pubg-prices" class="home-view">
             <div class="back-btn ripple-target" onclick="showView('home-games')"><i class="fa-solid fa-arrow-left"></i> နောက်သို့</div>
             <div class="midnight-black-title">PUBG Mobile UC</div>
             <div class="danger-note-block">
-                <i class="fa-solid fa-triangle-exclamation"></i> 
+                <i class="fa-solid fa-triangle-exclamation" style="color: var(--neon-red); font-size: 16px; margin-top: 2px;"></i> 
                 <div>
-                    <span style="color:#e0e0e0;">Note: PUBG UC ဝယ်ယူသည်အခါ မိမိ In Game ID ကို Description တွင်ရေးပြီးပို့ပေးရန်!</span>
+                    <span style="color: #f1f5f9;">Note: PUBG UC ဝယ်ယူသည့်အခါ မိမိ In Game ID ကို Description တွင်ရေးပြီးပို့ပေးရန်!</span>
                     <div style="margin-top: 10px; color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 8px;">
-                        <i class="fa-solid fa-hourglass-half" style="color: #ffcc00; animation: pulseTime 1.5s infinite;"></i> ကြာချိန်: 5 မိနစ်ကနေ 10မိနစ် ကြား
+                        <i class="fa-solid fa-hourglass-half" style="color: #ffd60a; animation: pulseTime 1.5s infinite;"></i> ကြာချိန်: 5 မိနစ်ကနေ 10 မိနစ် ကြား
                     </div>
                 </div>
             </div>
-            <div class="price-list-container">
-                <script>
-                    const pubgPrices = [
-                        {u: "60", p: "4,400"}, {u: "120", p: "8,600"}, {u: "180", p: "12,900"},
-                        {u: "325", p: "21,000"}, {u: "385", p: "25,200"}, {u: "445", p: "28,300"},
-                        {u: "660", p: "41,700"}, {u: "985", p: "62,600"}, {u: "1320", p: "83,300"},
-                        {u: "1800", p: "105,800"}
-                    ];
-                    pubgPrices.forEach(item => {
-                        document.write(`
-                            <div class="price-card ripple-target" onclick="goToPayment()">
-                                <img src="https://i.ibb.co/G3Np0HmP/file-0000000036d871faad98d3f3c563bcf1.png" alt="UC">
-                                <div class="p-amt">Uc ${item.u}</div>
-                                <div class="p-cost">${item.p} Ks</div>
-                            </div>
-                        `);
-                    });
-                </script>
-            </div>
+            <div class="price-list-container" id="pubg-container"></div>
             <a href="https://t.me/KinnaraMarket_bot" target="_blank" class="bot-link-btn ripple-target">
                 Other Amount & Game Pass Bot ကိုမေးရန် <span>[နှိပ်ပါ]</span>
             </a>
         </div>
 
+        <!-- TELEGRAM MAIN -->
         <div id="tg-main" class="home-view">
             <div class="back-btn ripple-target" onclick="showView('home-main')"><i class="fa-solid fa-arrow-left"></i> နောက်သို့</div>
             <div class="grid-3-col">
                 <div class="cat-card ripple-target" onclick="showView('tg-star-ton')">
-                    <img src="https://i.ibb.co/tP8dmVY9/1775062086458.png" alt="Star & Ton">
+                    <div class="smart-icon-ring">
+                        <img src="https://i.ibb.co/tP8dmVY9/1775062086458.png" alt="Star & Ton">
+                    </div>
                     <span>Telegram<br>Star & Ton</span>
                 </div>
                 <div class="cat-card ripple-target" onclick="showView('tg-gift')">
-                    <img src="https://i.ibb.co/k2D3q6Ny/avatar-b9jf0o0zao.jpg" alt="Gift">
+                    <div class="smart-icon-ring">
+                        <img src="https://i.ibb.co/k2D3q6Ny/avatar-b9jf0o0zao.jpg" alt="Gift">
+                    </div>
                     <span>Telegram<br>Gift</span>
                 </div>
                 <div class="cat-card ripple-target" onclick="showView('tg-services')">
-                    <img src="https://i.ibb.co/Q3Qgwsmx/Picsart-26-04-02-00-18-50-445.jpg" alt="Services">
+                    <div class="smart-icon-ring">
+                        <img src="https://i.ibb.co/Q3Qgwsmx/Picsart-26-04-02-00-18-50-445.jpg" alt="Services">
+                    </div>
                     <span>Services</span>
                 </div>
             </div>
         </div>
 
+        <!-- TELEGRAM STAR & TON -->
         <div id="tg-star-ton" class="home-view">
             <div class="back-btn ripple-target" onclick="showView('tg-main')"><i class="fa-solid fa-arrow-left"></i> နောက်သို့</div>
             <div class="midnight-black-title">Telegram Star & Ton</div>
             <div class="danger-note-block">
-                <i class="fa-solid fa-triangle-exclamation"></i> 
+                <i class="fa-solid fa-triangle-exclamation" style="color: var(--neon-red); font-size: 16px; margin-top: 2px;"></i> 
                 <div>
-                    <span style="color:#e0e0e0;">Note: Telegram Star & Ton ဝယ်ယူသည်အခါ ကိုယ့် Telegram User Name Or Ton Keeper Address ကို Copy ပြီးထည့်ပေးပါ</span>
+                    <span style="color: #f1f5f9;">Note: Telegram Star & Ton ဝယ်ယူသည့်အခါ ကိုယ့် Telegram User Name Or Ton Keeper Address ကို Copy ပြီးထည့်ပေးပါ</span>
                     <div style="margin-top: 10px; color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 8px;">
-                        <i class="fa-solid fa-hourglass-half" style="color: #ffcc00; animation: pulseTime 1.5s infinite;"></i> ကြာချိန်: 5 မိနစ်ကနေ 10မိနစ် ကြား
+                        <i class="fa-solid fa-hourglass-half" style="color: #ffd60a; animation: pulseTime 1.5s infinite;"></i> ကြာချိန်: 5 မိနစ်ကနေ 10 မိနစ် ကြား
                     </div>
                 </div>
             </div>
-            <div class="price-list-container">
-                <div class="price-card ripple-target" style="grid-column: span 2;" onclick="goToPayment()">
+            <div class="price-list-container" id="star-container">
+                <div class="price-card ripple-target" style="grid-column: span 2;" onclick="selectItemAndGoPayment('1 Ton', '6,200 Ks')">
                     <img src="https://i.ibb.co/4n360BQx/Picsart-26-04-01-23-12-29-752.png" alt="Ton">
                     <div class="p-amt">1 Ton</div><div class="p-cost">6,200 Ks</div>
                 </div>
-                <div class="price-card ripple-target" style="grid-column: span 2;" onclick="goToPayment()">
+                <div class="price-card ripple-target" style="grid-column: span 2;" onclick="selectItemAndGoPayment('0.1 Ton', '680 Ks')">
                     <img src="https://i.ibb.co/4n360BQx/Picsart-26-04-01-23-12-29-752.png" alt="Ton">
                     <div class="p-amt">0.1 Ton</div><div class="p-cost">680 Ks</div>
                 </div>
-                <script>
-                    const starPrices = [
-                        {s: "50", p: "3,600"}, {s: "75", p: "5,300"}, {s: "100", p: "6,900"},
-                        {s: "150", p: "10,300"}, {s: "175", p: "12,000"}, {s: "200", p: "13,800"},
-                        {s: "250", p: "17,100"}, {s: "300", p: "20,500"}, {s: "500", p: "34,200"},
-                        {s: "1,000", p: "68,200"}
-                    ];
-                    starPrices.forEach(item => {
-                        document.write(`
-                            <div class="price-card ripple-target" onclick="goToPayment()">
-                                <img src="https://i.ibb.co/x88dpFHY/Picsart-26-04-01-23-18-30-377.png" alt="Star">
-                                <div class="p-amt">Star ${item.s}</div><div class="p-cost">${item.p} Ks</div>
-                            </div>
-                        `);
-                    });
-                </script>
             </div>
         </div>
 
+        <!-- TELEGRAM GIFT -->
         <div id="tg-gift" class="home-view">
             <div class="back-btn ripple-target" onclick="showView('tg-main')"><i class="fa-solid fa-arrow-left"></i> နောက်သို့</div>
             <div class="midnight-black-title">Telegram Gift Price</div>
             <div class="danger-note-block">
-                <i class="fa-solid fa-triangle-exclamation"></i> 
+                <i class="fa-solid fa-triangle-exclamation" style="color: var(--neon-red); font-size: 16px; margin-top: 2px;"></i> 
                 <div>
-                    <span style="color:#e0e0e0;">Note: Telegram Gift ကို ဝယ်ယူသည့်အခါ ကိုယ့် Telegram User Name ကို Copy ပြီးထည့်ပေးပါ</span>
+                    <span style="color: #f1f5f9;">Note: Telegram Gift ကို ဝယ်ယူသည့်အခါ ကိုယ့် Telegram User Name ကို Copy ပြီးထည့်ပေးပါ</span>
                     <div style="margin-top: 10px; color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 8px;">
-                        <i class="fa-solid fa-hourglass-half" style="color: #ffcc00; animation: pulseTime 1.5s infinite;"></i> ကြာချိန်: 5 မိနစ်ကနေ 10မိနစ် ကြား
+                        <i class="fa-solid fa-hourglass-half" style="color: #ffd60a; animation: pulseTime 1.5s infinite;"></i> ကြာချိန်: 5 မိနစ်ကနေ 10 မိနစ် ကြား
                     </div>
                 </div>
             </div>
-            <div class="price-list-container">
-                <script>
-                    const giftPrices = [
-                        {e: "🧸", n: "ဝက်ဝံရုပ်", p: "1,200"}, {e: "💝", n: "အသည်း", p: "1,200"},
-                        {e: "🎁", n: "Lucky Box", p: "2,400"}, {e: "🌹", n: "နှင်းဆီပန်း", p: "2,400"},
-                        {e: "🎂", n: "Cake", p: "3,700"}, {e: "💐", n: "ပန်း", p: "3,700"},
-                        {e: "🍾", n: "ပုလင်း", p: "3,700"}, {e: "🚀", n: "Rocket", p: "3,700"},
-                        {e: "🏆", n: "ရွှေဖုလား", p: "7,000"}, {e: "💎", n: "Diamond", p: "7,000"},
-                        {e: "💍", n: "လက်စွတ်", p: "7,000"}
-                    ];
-                    giftPrices.forEach(item => {
-                        document.write(`
-                            <div class="price-card ripple-target" onclick="goToPayment()">
-                                <span class="emoji-icon">${item.e}</span>
-                                <div class="p-amt">${item.n}</div><div class="p-cost">${item.p} Ks</div>
-                            </div>
-                        `);
-                    });
-                </script>
-            </div>
+            <div class="price-list-container" id="gift-container"></div>
         </div>
 
+        <!-- TELEGRAM SERVICES -->
         <div id="tg-services" class="home-view">
             <div class="back-btn ripple-target" onclick="showView('tg-main')"><i class="fa-solid fa-arrow-left"></i> နောက်သို့</div>
             <div class="midnight-black-title">Telegram Services</div>
             <div class="danger-note-block">
-                <i class="fa-solid fa-triangle-exclamation"></i> 
+                <i class="fa-solid fa-triangle-exclamation" style="color: var(--neon-red); font-size: 16px; margin-top: 2px;"></i> 
                 <div>
-                    <span style="color:#e0e0e0;">Note: ကိုယ့် Boost ချင်သည့် Services ပြုလုပ်သည့်အခါ သက်ဆိုင်ရာ အချက်လက်များဖြည့်သွင်းပေးပါ</span>
+                    <span style="color: #f1f5f9;">Note: ကိုယ့် Boost ချင်သည့် Services ပြုလုပ်သည့်အခါ သက်ဆိုင်ရာ အချက်အလက်များဖြည့်သွင်းပေးပါ</span>
                     <div style="margin-top: 10px; color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 8px;">
-                        <i class="fa-solid fa-hourglass-half" style="color: #ffcc00; animation: pulseTime 1.5s infinite;"></i> ကြာချိန်: 5 မိနစ်ကနေ 10မိနစ် ကြား
+                        <i class="fa-solid fa-hourglass-half" style="color: #ffd60a; animation: pulseTime 1.5s infinite;"></i> ကြာချိန်: 5 မိနစ်ကနေ 10 မိနစ် ကြား
                     </div>
                 </div>
             </div>
             <div class="grid-container">
                 <div class="cat-card ripple-target" onclick="showView('tg-all-services')">
-                    <img src="https://i.ibb.co/21FHpC1X/37b4e0d2e4f368a89dc60edc5af11de4.jpg" alt="All Services">
+                    <div class="smart-icon-ring">
+                        <img src="https://i.ibb.co/21FHpC1X/37b4e0d2e4f368a89dc60edc5af11de4.jpg" alt="All Services">
+                    </div>
                     <span>All Of Telegram<br>Services</span>
                 </div>
                 <div class="cat-card ripple-target" onclick="showView('tg-premium')">
-                    <img src="https://i.ibb.co/0yrSM1sH/telegram-premium-3-months-subscription-77644.jpg" alt="Premium">
+                    <div class="smart-icon-ring">
+                        <img src="https://i.ibb.co/0yrSM1sH/telegram-premium-3-months-subscription-77644.jpg" alt="Premium">
+                    </div>
                     <span>Telegram<br>Premium</span>
                 </div>
             </div>
         </div>
 
+        <!-- ALL TELEGRAM SERVICES -->
         <div id="tg-all-services" class="home-view">
             <div class="back-btn ripple-target" onclick="showView('tg-services')"><i class="fa-solid fa-arrow-left"></i> နောက်သို့</div>
             <div class="midnight-black-title">All Of Telegram Services</div>
             
             <div class="grid-3-col">
                 <div class="cat-card ripple-target" onclick="showView('tg-sub-boost')">
-                    <img src="https://i.ibb.co/9mnfQfJT/e5ca629751503d9351cb97899a0f4336.jpg" alt="Sub Boost">
+                    <div class="smart-icon-ring">
+                        <img src="https://i.ibb.co/9mnfQfJT/e5ca629751503d9351cb97899a0f4336.jpg" alt="Sub Boost">
+                    </div>
                     <span style="font-size: 10px;">Telegram Sub Boost</span>
                 </div>
-                <div class="cat-card" style="opacity: 0.4; cursor: not-allowed;">
-                    <div style="font-size: 26px; color: #555; margin-bottom: 12px;"><i class="fa-solid fa-lock"></i></div>
+                <div class="cat-card" style="opacity: 0.42; cursor: not-allowed;">
+                    <div style="font-size: 24px; color: #94a3b8; margin-bottom: 10px;"><i class="fa-solid fa-lock"></i></div>
                     <span style="font-size: 10px;">Coming Soon</span>
                 </div>
-                <div class="cat-card" style="opacity: 0.4; cursor: not-allowed;">
-                    <div style="font-size: 26px; color: #555; margin-bottom: 12px;"><i class="fa-solid fa-lock"></i></div>
+                <div class="cat-card" style="opacity: 0.42; cursor: not-allowed;">
+                    <div style="font-size: 24px; color: #94a3b8; margin-bottom: 10px;"><i class="fa-solid fa-lock"></i></div>
                     <span style="font-size: 10px;">Coming Soon</span>
                 </div>
             </div>
         </div>
 
+        <!-- TG SUB BOOST -->
         <div id="tg-sub-boost" class="home-view">
             <div class="back-btn ripple-target" onclick="showView('tg-all-services')"><i class="fa-solid fa-arrow-left"></i> နောက်သို့</div>
             
@@ -666,203 +1220,163 @@
             </div>
 
             <div class="danger-note-block">
-                <i class="fa-solid fa-circle-info" style="color: var(--neon-red);"></i> 
+                <i class="fa-solid fa-circle-info" style="color: var(--neon-red); font-size: 16px; margin-top: 2px;"></i> 
                 <div>
-                    <span style="color:#e0e0e0;">Note: Telegram Subscriber Boost ဝယ်ယူရာတွင် Channel Link ထည့်ပေးပါ</span>
+                    <span style="color: #f1f5f9;">Note: Telegram Subscriber Boost ဝယ်ယူရာတွင် Channel Link ထည့်ပေးပါ</span>
                     <div style="margin-top: 10px; color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 8px;">
-                        <i class="fa-solid fa-hourglass-half" style="color: #ffcc00; animation: pulseTime 1.5s infinite;"></i> ကြာချိန်: 5 မိနစ်ကနေ 10မိနစ် ကြား
+                        <i class="fa-solid fa-hourglass-half" style="color: #ffd60a; animation: pulseTime 1.5s infinite;"></i> ကြာချိန်: 5 မိနစ်ကနေ 10 မိနစ် ကြား
                     </div>
                 </div>
             </div>
 
             <div class="grid-container">
                 <div class="cat-card ripple-target" onclick="showView('tg-mm-sub')">
-                    <img src="https://i.ibb.co/Z6B96XGf/6ee1ff69dd2165d51cedf840b01e07e8.jpg" alt="MM" style="border-radius: 50%;">
+                    <div class="smart-icon-ring" style="border-radius: 50%;">
+                        <img src="https://i.ibb.co/Z6B96XGf/6ee1ff69dd2165d51cedf840b01e07e8.jpg" alt="MM" style="border-radius: 50%;">
+                    </div>
                     <span>Myanmar<br>Subscriber Boost</span>
                 </div>
                 <div class="cat-card ripple-target" onclick="showView('tg-eng-sub')">
-                    <img src="https://i.ibb.co/RpTLKnmM/337a27d282b3b04c744209040942e3cc.jpg" alt="USA" style="border-radius: 50%;">
+                    <div class="smart-icon-ring" style="border-radius: 50%;">
+                        <img src="https://i.ibb.co/RpTLKnmM/337a27d282b3b04c744209040942e3cc.jpg" alt="USA" style="border-radius: 50%;">
+                    </div>
                     <span>English<br>Subscriber Boost</span>
                 </div>
             </div>
         </div>
 
+        <!-- TG MM SUB -->
         <div id="tg-mm-sub" class="home-view">
             <div class="back-btn ripple-target" onclick="showView('tg-sub-boost')"><i class="fa-solid fa-arrow-left"></i> နောက်သို့</div>
             <div class="midnight-black-title">Myanmar Subscriber Boost</div>
-            <div class="price-list-container">
-                <script>
-                    const mmSubPrices = [
-                        {s: "50", p: "500"}, {s: "100", p: "900"}, {s: "200", p: "1,300"},
-                        {s: "300", p: "1,800"}, {s: "400", p: "2,300"}, {s: "500", p: "2,900"},
-                        {s: "600", p: "3,400"}, {s: "700", p: "3,900"}, {s: "800", p: "4,400"},
-                        {s: "900", p: "5,000"}, {s: "1K", p: "5,500"}
-                    ];
-                    mmSubPrices.forEach(item => {
-                        document.write(`
-                            <div class="price-card ripple-target" onclick="goToPayment()">
-                                <img src="https://i.ibb.co/Z6B96XGf/6ee1ff69dd2165d51cedf840b01e07e8.jpg" style="border-radius:50%; border:2px solid rgba(255,255,255,0.2);" alt="MM">
-                                <div class="p-amt">MM Sub ${item.s}</div><div class="p-cost">${item.p} Ks</div>
-                            </div>
-                        `);
-                    });
-                </script>
-            </div>
-            <div class="red-bottom-note" style="margin-top: 20px; text-align: center; font-size: 13px; color: #ff6b6b; background: rgba(255,59,48,0.1); padding: 15px; border-radius: 12px; border: 1px dashed rgba(255,59,48,0.3);">
-                 Myanmar Name နဲ့ Subscriber များဖြစ်မည်။ <br><span style="font-weight: 700; color: #fff;">( ရက် 60 တိတိအာမခံ )</span>
+            <div class="price-list-container" id="mm-sub-container"></div>
+            <div class="red-bottom-note" style="margin-top: 20px; text-align: center; font-size: 13px; color: #ff8a80; background: rgba(255, 69, 58, 0.14); backdrop-filter: blur(18px); padding: 15px; border-radius: 18px; border: 1px dashed rgba(255, 69, 58, 0.36);">
+                Myanmar Name နဲ့ Subscriber များဖြစ်မည်။ <br><span style="font-weight: 700; color: #fff;">( ရက် 60 တိတိအာမခံ )</span>
             </div>
         </div>
 
+        <!-- TG ENG SUB -->
         <div id="tg-eng-sub" class="home-view">
             <div class="back-btn ripple-target" onclick="showView('tg-sub-boost')"><i class="fa-solid fa-arrow-left"></i> နောက်သို့</div>
             <div class="midnight-black-title">English Subscriber Boost</div>
-            <div class="price-list-container">
-                <script>
-                    const engSubPrices = [
-                        {s: "50", p: "400"}, {s: "100", p: "600"}, {s: "200", p: "800"},
-                        {s: "300", p: "1,000"}, {s: "400", p: "1,300"}, {s: "500", p: "1,500"},
-                        {s: "600", p: "1,700"}, {s: "700", p: "1,900"}, {s: "800", p: "2,200"},
-                        {s: "900", p: "2,300"}, {s: "1K", p: "2,500"}
-                    ];
-                    engSubPrices.forEach(item => {
-                        document.write(`
-                            <div class="price-card ripple-target" onclick="goToPayment()">
-                                <img src="https://i.ibb.co/RpTLKnmM/337a27d282b3b04c744209040942e3cc.jpg" style="border-radius:50%; border:2px solid rgba(255,255,255,0.2);" alt="USA">
-                                <div class="p-amt">Eng Sub ${item.s}</div><div class="p-cost">${item.p} Ks</div>
-                            </div>
-                        `);
-                    });
-                </script>
-            </div>
-            <div class="red-bottom-note" style="margin-top: 20px; text-align: center; font-size: 13px; color: #ff6b6b; background: rgba(255,59,48,0.1); padding: 15px; border-radius: 12px; border: 1px dashed rgba(255,59,48,0.3);">
+            <div class="price-list-container" id="eng-sub-container"></div>
+            <div class="red-bottom-note" style="margin-top: 20px; text-align: center; font-size: 13px; color: #ff8a80; background: rgba(255, 69, 58, 0.14); backdrop-filter: blur(18px); padding: 15px; border-radius: 18px; border: 1px dashed rgba(255, 69, 58, 0.36);">
                 <span style="font-weight: 700; color: #fff;">( ရက် 60 တိတိအာမခံ )</span>
             </div>
         </div>
 
+        <!-- TG PREMIUM -->
         <div id="tg-premium" class="home-view">
             <div class="back-btn ripple-target" onclick="showView('tg-services')"><i class="fa-solid fa-arrow-left"></i> နောက်သို့</div>
             <div class="midnight-black-title">Telegram Premium Price</div>
             <div class="danger-note-block">
-                <i class="fa-solid fa-triangle-exclamation"></i> 
+                <i class="fa-solid fa-triangle-exclamation" style="color: var(--neon-red); font-size: 16px; margin-top: 2px;"></i> 
                 <div>
-                    <span style="color:#e0e0e0;">Note: Telegram Premium ဝယ်ယူသည့်အခါ ကိုယ့် Telegram User Name Copy ပြီးထည့်ပေးပါ</span>
+                    <span style="color: #f1f5f9;">Note: Telegram Premium ဝယ်ယူသည့်အခါ ကိုယ့် Telegram User Name Copy ပြီးထည့်ပေးပါ</span>
                     <div style="margin-top: 10px; color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 8px;">
-                        <i class="fa-solid fa-hourglass-half" style="color: #ffcc00; animation: pulseTime 1.5s infinite;"></i> ကြာချိန်: 5 မိနစ်ကနေ 10မိနစ် ကြား
+                        <i class="fa-solid fa-hourglass-half" style="color: #ffd60a; animation: pulseTime 1.5s infinite;"></i> ကြာချိန်: 5 မိနစ်ကနေ 10 မိနစ် ကြား
                     </div>
                 </div>
             </div>
             <div class="price-list-container">
-                <div class="price-card ripple-target" style="grid-column: span 2;" onclick="goToPayment()">
-                    <img src="https://i.ibb.co/0yrSM1sH/telegram-premium-3-months-subscription-77644.jpg" alt="Prem" style="border-radius: 12px;">
+                <div class="price-card ripple-target" style="grid-column: span 2;" onclick="selectItemAndGoPayment('Telegram Premium 1 Month (Login)', '23,000 Ks')">
+                    <img src="https://i.ibb.co/0yrSM1sH/telegram-premium-3-months-subscription-77644.jpg" alt="Prem" style="border-radius: 14px;">
                     <div class="p-amt">Premium 1 Month</div><div class="p-cost">23,000 Ks (Login)</div>
                 </div>
-                <div class="price-card ripple-target" style="grid-column: span 2;" onclick="goToPayment()">
-                    <img src="https://i.ibb.co/0yrSM1sH/telegram-premium-3-months-subscription-77644.jpg" alt="Prem" style="border-radius: 12px;">
+                <div class="price-card ripple-target" style="grid-column: span 2;" onclick="selectItemAndGoPayment('Telegram Premium 3 Months', '52,000 Ks')">
+                    <img src="https://i.ibb.co/0yrSM1sH/telegram-premium-3-months-subscription-77644.jpg" alt="Prem" style="border-radius: 14px;">
                     <div class="p-amt">Premium 3 Months</div><div class="p-cost">52,000 Ks</div>
                 </div>
-                <div class="price-card ripple-target" style="grid-column: span 2;" onclick="goToPayment()">
-                    <img src="https://i.ibb.co/0yrSM1sH/telegram-premium-3-months-subscription-77644.jpg" alt="Prem" style="border-radius: 12px;">
+                <div class="price-card ripple-target" style="grid-column: span 2;" onclick="selectItemAndGoPayment('Telegram Premium 6 Months', '72,500 Ks')">
+                    <img src="https://i.ibb.co/0yrSM1sH/telegram-premium-3-months-subscription-77644.jpg" alt="Prem" style="border-radius: 14px;">
                     <div class="p-amt">Premium 6 Months</div><div class="p-cost">72,500 Ks</div>
                 </div>
-                <div class="price-card ripple-target" style="grid-column: span 2;" onclick="goToPayment()">
-                    <img src="https://i.ibb.co/0yrSM1sH/telegram-premium-3-months-subscription-77644.jpg" alt="Prem" style="border-radius: 12px;">
+                <div class="price-card ripple-target" style="grid-column: span 2;" onclick="selectItemAndGoPayment('Telegram Premium 12 Months (1 Year)', '135,500 Ks')">
+                    <img src="https://i.ibb.co/0yrSM1sH/telegram-premium-3-months-subscription-77644.jpg" alt="Prem" style="border-radius: 14px;">
                     <div class="p-amt">Premium 12 Months (1 Year)</div><div class="p-cost">135,500 Ks</div>
                 </div>
             </div>
         </div>
 
+        <!-- SOCIAL MEDIA MAIN -->
         <div id="social-media" class="home-view">
             <div class="back-btn ripple-target" onclick="showView('home-main')"><i class="fa-solid fa-arrow-left"></i> နောက်သို့</div>
             <div class="danger-note-block">
-                <i class="fa-solid fa-gem" style="color: var(--neon-blue);"></i>
+                <i class="fa-solid fa-gem" style="color: var(--liquid-cyan); font-size: 16px; margin-top: 2px;"></i>
                 <div>
-                    <b style="color: var(--neon-blue);">Note:</b> <span style="color:#e0e0e0;">Quality အကောင်းစားတွေကြီးဘဲ သုံးထားတာမို့ စျေးအနည်းငယ်ကြီးပါမယ်ဗျာ့။</span>
+                    <b style="color: var(--liquid-cyan);">Note:</b> <span style="color: #f1f5f9;">Quality အကောင်းစားတွေကြီးဘဲ သုံးထားတာမို့ ဈေးအနည်းငယ်ကြီးပါမယ်ဗျာ့။</span>
                 </div>
             </div>
             <div class="grid-container">
                 <div class="cat-card ripple-target" onclick="showView('tiktok-page')">
-                    <img src="https://i.ibb.co/39Zmfx4j/tik-tok-logo-578229-290.jpg" alt="Tiktok">
+                    <div class="smart-icon-ring">
+                        <img src="https://i.ibb.co/39Zmfx4j/tik-tok-logo-578229-290.jpg" alt="Tiktok">
+                    </div>
                     <span>Tiktok</span>
                 </div>
                 <div class="cat-card ripple-target" onclick="showView('youtube-page')">
-                    <img src="https://i.ibb.co/sddwDQLf/Picsart-26-04-05-20-34-29-979.png" alt="Youtube">
+                    <div class="smart-icon-ring">
+                        <img src="https://i.ibb.co/sddwDQLf/Picsart-26-04-05-20-34-29-979.png" alt="Youtube">
+                    </div>
                     <span>Youtube</span>
                 </div>
             </div>
         </div>
 
+        <!-- TIKTOK PAGE -->
         <div id="tiktok-page" class="home-view">
             <div class="back-btn ripple-target" onclick="showView('social-media')"><i class="fa-solid fa-arrow-left"></i> နောက်သို့</div>
             <div class="midnight-black-title">Tiktok Like/Follower/View</div>
             <div class="danger-note-block">
-                <i class="fa-solid fa-triangle-exclamation"></i>
+                <i class="fa-solid fa-triangle-exclamation" style="color: var(--neon-red); font-size: 16px; margin-top: 2px;"></i>
                 <div>
-                    <span style="color:#e0e0e0;">Note: Tiktok Acc/Vd Link နဲ့တကွပို့ပေးရန်</span>
+                    <span style="color: #f1f5f9;">Note: Tiktok Acc/Vd Link နဲ့တကွပို့ပေးရန်</span>
                     <div style="margin-top: 10px; color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 8px;">
-                        <i class="fa-solid fa-hourglass-half" style="color: #ffcc00; animation: pulseTime 1.5s infinite;"></i> ကြာချိန်: 5 မိနစ်ကနေ 10မိနစ် ကြား
+                        <i class="fa-solid fa-hourglass-half" style="color: #ffd60a; animation: pulseTime 1.5s infinite;"></i> ကြာချိန်: 5 မိနစ်ကနေ 10 မိနစ် ကြား
                     </div>
                 </div>
             </div>
 
-            <h3 style="font-size: 15px; color: #fff; margin: 25px 0 15px; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-thumbs-up" style="color:var(--neon-blue);"></i> Tiktok Like <i class="fa-solid fa-gem" style="color: #ffaa00; font-size: 13px; text-shadow: 0 0 10px #ffaa00;"></i></h3>
-            <div class="price-list-container">
-                <script>
-                    const tkLike = [{a:"50",p:"100"},{a:"100",p:"150"},{a:"200",p:"250"},{a:"300",p:"350"},{a:"400",p:"450"},{a:"500",p:"550"},{a:"600",p:"650"},{a:"700",p:"800"},{a:"800",p:"900"},{a:"900",p:"1,000"},{a:"1K",p:"1,200"}];
-                    tkLike.forEach(i => document.write(`<div class="price-card ripple-target" onclick="goToPayment()"><div class="p-amt">Like ${i.a}</div><div class="p-cost">${i.p} Ks</div></div>`));
-                </script>
-            </div>
+            <h3 style="font-size: 15px; color: #fff; margin: 24px 0 14px; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-thumbs-up" style="color: var(--liquid-cyan);"></i> Tiktok Like <i class="fa-solid fa-gem" style="color: #ffaa00; font-size: 13px;"></i></h3>
+            <div class="price-list-container" id="tk-like-container"></div>
 
-            <h3 style="font-size: 15px; color: #fff; margin: 35px 0 15px; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-user-group" style="color:var(--neon-blue);"></i> Tiktok Follower <i class="fa-solid fa-crown" style="color: #ffaa00; font-size: 13px; text-shadow: 0 0 10px #ffaa00;"></i></h3>
-            <div class="price-list-container">
-                <script>
-                    const tkFol = [{a:"100",p:"1,600"},{a:"200",p:"3,000"},{a:"300",p:"4,400"},{a:"400",p:"5,800"},{a:"500",p:"7,200"},{a:"600",p:"8,600"},{a:"700",p:"10,000"},{a:"800",p:"11,500"},{a:"900",p:"12,800"},{a:"1K",p:"14,200"}];
-                    tkFol.forEach(i => document.write(`<div class="price-card ripple-target" onclick="goToPayment()"><div class="p-amt">Follower ${i.a}</div><div class="p-cost">${i.p} Ks</div></div>`));
-                </script>
-            </div>
+            <h3 style="font-size: 15px; color: #fff; margin: 32px 0 14px; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-user-group" style="color: var(--liquid-cyan);"></i> Tiktok Follower <i class="fa-solid fa-crown" style="color: #ffaa00; font-size: 13px;"></i></h3>
+            <div class="price-list-container" id="tk-fol-container"></div>
 
-            <h3 style="font-size: 15px; color: #fff; margin: 35px 0 15px; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-eye" style="color:var(--neon-blue);"></i> Tiktok View <i class="fa-solid fa-crown" style="color: #ffaa00; font-size: 13px; text-shadow: 0 0 10px #ffaa00;"></i></h3>
-            <div class="price-list-container">
-                <script>
-                    const tkView = [{a:"1K",p:"2,500"},{a:"2K",p:"4,900"},{a:"3K",p:"7,300"},{a:"4K",p:"9,700"},{a:"5K",p:"11,100"},{a:"6K",p:"14,400"},{a:"7K",p:"16,800"},{a:"8K",p:"19,200"},{a:"9K",p:"21,600"},{a:"10K",p:"24,000"}];
-                    tkView.forEach(i => document.write(`<div class="price-card ripple-target" onclick="goToPayment()"><div class="p-amt">View ${i.a}</div><div class="p-cost">${i.p} Ks</div></div>`));
-                </script>
-            </div>
+            <h3 style="font-size: 15px; color: #fff; margin: 32px 0 14px; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-eye" style="color: var(--liquid-cyan);"></i> Tiktok View <i class="fa-solid fa-crown" style="color: #ffaa00; font-size: 13px;"></i></h3>
+            <div class="price-list-container" id="tk-view-container"></div>
             
             <a href="https://t.me/KinnaraMarket_bot" target="_blank" class="bot-link-btn ripple-target">
                 Other Amount Bot ကိုမေးရန် <span>[နှိပ်ပါ]</span>
             </a>
         </div>
 
+        <!-- YOUTUBE PAGE -->
         <div id="youtube-page" class="home-view">
             <div class="back-btn ripple-target" onclick="showView('social-media')"><i class="fa-solid fa-arrow-left"></i> နောက်သို့</div>
             <div class="midnight-black-title">Youtube Sub/Like/View</div>
             <div class="danger-note-block">
-                <i class="fa-solid fa-triangle-exclamation"></i>
+                <i class="fa-solid fa-triangle-exclamation" style="color: var(--neon-red); font-size: 16px; margin-top: 2px;"></i>
                 <div>
-                    <span style="color:#e0e0e0;">Note: Youtube Acc/Vd Link နဲ့တကွပို့ပေးရန်</span>
+                    <span style="color: #f1f5f9;">Note: Youtube Acc/Vd Link နဲ့တကွပို့ပေးရန်</span>
                     <div style="margin-top: 10px; color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 8px;">
-                        <i class="fa-solid fa-hourglass-half" style="color: #ffcc00; animation: pulseTime 1.5s infinite;"></i> ကြာချိန်: 5 မိနစ်ကနေ 10မိနစ် ကြား
+                        <i class="fa-solid fa-hourglass-half" style="color: #ffd60a; animation: pulseTime 1.5s infinite;"></i> ကြာချိန်: 5 မိနစ်ကနေ 10 မိနစ် ကြား
                     </div>
                 </div>
             </div>
 
-            <h3 style="font-size: 15px; color: #fff; margin: 25px 0 15px; display: flex; align-items: center; gap: 8px;"><i class="fa-brands fa-youtube" style="color: #ff0000; text-shadow: 0 0 10px rgba(255,0,0,0.5);"></i> Youtube Subscriber</h3>
-            <div class="price-list-container">
-                <script>
-                    const ytSub = [{a:"100",p:"9,300"},{a:"200",p:"18,400"},{a:"300",p:"27,600"},{a:"400",p:"36,800"},{a:"500",p:"45,800"},{a:"600",p:"55,100"},{a:"700",p:"64,300"},{a:"800",p:"73,400"},{a:"900",p:"82,600"},{a:"1K",p:"91,700"}];
-                    ytSub.forEach(i => document.write(`<div class="price-card ripple-target" onclick="goToPayment()"><div class="p-amt">Sub ${i.a}</div><div class="p-cost">${i.p} Ks</div></div>`));
-                </script>
-            </div>
+            <h3 style="font-size: 15px; color: #fff; margin: 24px 0 14px; display: flex; align-items: center; gap: 8px;"><i class="fa-brands fa-youtube" style="color: #ff3b30;"></i> Youtube Subscriber</h3>
+            <div class="price-list-container" id="yt-sub-container"></div>
 
-            <h3 style="font-size: 15px; color: #fff; margin: 35px 0 15px;">More Services</h3>
+            <h3 style="font-size: 15px; color: #fff; margin: 32px 0 14px;">More Services</h3>
             <div class="price-list-container">
-                <div class="price-card" style="opacity: 0.4; cursor: not-allowed; border: 1px dashed rgba(255,255,255,0.1); background: transparent;">
+                <div class="price-card" style="opacity: 0.42; cursor: not-allowed; border: 1px dashed rgba(255, 255, 255, 0.16); background: rgba(16, 22, 36, 0.35);">
                     <div class="p-amt"><i class="fa-solid fa-lock"></i> Youtube Like</div>
-                    <div class="p-cost" style="color: var(--neon-red); background: transparent; border:none; -webkit-text-fill-color: var(--neon-red);">Locked</div>
+                    <div class="p-cost" style="color: var(--neon-red); background: transparent; border: none; -webkit-text-fill-color: var(--neon-red);">Locked</div>
                 </div>
-                <div class="price-card" style="opacity: 0.4; cursor: not-allowed; border: 1px dashed rgba(255,255,255,0.1); background: transparent;">
+                <div class="price-card" style="opacity: 0.42; cursor: not-allowed; border: 1px dashed rgba(255, 255, 255, 0.16); background: rgba(16, 22, 36, 0.35);">
                     <div class="p-amt"><i class="fa-solid fa-lock"></i> Youtube View</div>
-                    <div class="p-cost" style="color: var(--neon-red); background: transparent; border:none; -webkit-text-fill-color: var(--neon-red);">Locked</div>
+                    <div class="p-cost" style="color: var(--neon-red); background: transparent; border: none; -webkit-text-fill-color: var(--neon-red);">Locked</div>
                 </div>
             </div>
 
@@ -872,12 +1386,13 @@
         </div>
     </main>
 
+    <!-- BUY / PAYMENT TAB -->
     <main id="buy-tab" class="content-section">
-        <div class="midnight-black-title" style="margin-top: 10px; font-size: 14px;">ငွေပေးချေရန် အကောင့်များ</div>
+        <div class="midnight-black-title" style="margin-top: 6px; font-size: 14px;">ငွေပေးချေရန် အကောင့်များ</div>
         
         <div class="pay-card ripple-target" onclick="copyValue('09788319436', this)">
-            <div style="display:flex; align-items:center;">
-                <img src="https://i.ibb.co/0pB9vcGt/IMG-20260329-154219.png" class="pay-logo-mini">
+            <div style="display: flex; align-items: center;">
+                <img src="https://i.ibb.co/0pB9vcGt/IMG-20260329-154219.png" alt="KPay" class="pay-logo-mini">
                 <div>
                     <div class="pay-num">09788319436</div>
                     <div class="pay-name">Daw Yin Kyi (KPay)</div>
@@ -887,8 +1402,8 @@
         </div>
 
         <div class="pay-card ripple-target" onclick="copyValue('09788319436', this)">
-            <div style="display:flex; align-items:center;">
-                <img src="https://i.ibb.co/JgDdff5/unnamed-4.png" class="pay-logo-mini">
+            <div style="display: flex; align-items: center;">
+                <img src="https://i.ibb.co/JgDdff5/unnamed-4.png" alt="WavePay" class="pay-logo-mini">
                 <div>
                     <div class="pay-num">09788319436</div>
                     <div class="pay-name">Yin Kyi (WavePay)</div>
@@ -898,8 +1413,8 @@
         </div>
 
         <div class="pay-card ripple-target" onclick="copyValue('09788319436', this)">
-            <div style="display:flex; align-items:center;">
-                <img src="https://i.ibb.co/ch1JyW8X/IMG-20260329-154150.png" class="pay-logo-mini">
+            <div style="display: flex; align-items: center;">
+                <img src="https://i.ibb.co/ch1JyW8X/IMG-20260329-154150.png" alt="AYA" class="pay-logo-mini">
                 <div>
                     <div class="pay-num">09788319436</div>
                     <div class="pay-name">Myat Myat Moe (AYA)</div>
@@ -908,122 +1423,429 @@
             <span class="copy-text">Copy</span>
         </div>
 
-        <div style="background: linear-gradient(135deg, rgba(255, 59, 48, 0.1), rgba(0,0,0,0.5)); border: 1px solid rgba(255, 59, 48, 0.3); padding: 20px; border-radius: 20px; margin: 25px 0; box-shadow: 0 10px 30px rgba(255, 59, 48, 0.15);">
+        <!-- SELECTED ITEMS BOX (STRICTLY ABOVE 「အရေးကြီးမှတ်ချက်」) -->
+        <div id="selected-items-section" style="display: none;">
+            <div class="selected-header">
+                <div class="selected-header-title">
+                    <i class="fa-solid fa-bag-shopping" style="color: var(--liquid-cyan);"></i>
+                    <span>ရွေးချယ်ထားသော Items</span>
+                    <span class="selected-count-pill" id="selected-total-count">0 ခု</span>
+                </div>
+                <button type="button" class="clear-all-btn" onclick="clearAllSelectedItems()">
+                    <i class="fa-solid fa-trash-can"></i> အကုန်ဖျက်
+                </button>
+            </div>
+            <div id="selected-items-list"></div>
+            <div class="selected-total-bar">
+                <span style="color: #e2e8f0;">စုစုပေါင်း ကျသင့်ငွေ</span>
+                <span class="selected-total-price" id="selected-grand-total">0 Ks</span>
+            </div>
+        </div>
+
+        <!-- အရေးကြီးမှတ်ချက် -->
+        <div id="critical-payment-note" style="background: linear-gradient(145deg, rgba(255, 69, 58, 0.16), rgba(14, 19, 32, 0.68)); backdrop-filter: blur(22px) saturate(175%); -webkit-backdrop-filter: blur(22px) saturate(175%); border: 1px solid rgba(255, 69, 58, 0.34); padding: 20px; border-radius: 24px; margin: 18px 0 22px; box-shadow: var(--glass-shadow), var(--glass-highlight);">
             <div style="display: flex; gap: 10px; margin-bottom: 12px; align-items: center;">
                 <i class="fa-solid fa-triangle-exclamation" style="color: var(--neon-red); font-size: 18px;"></i>
                 <span style="color: #fff; font-weight: 700; font-size: 14px;">အရေးကြီးမှတ်ချက်</span>
             </div>
-            <ul style="font-size: 12px; line-height: 1.8; color: #d1d5db; padding-left: 20px; margin-bottom: 15px;">
+            <ul style="font-size: 12.5px; line-height: 1.85; color: #e2e8f0; padding-left: 20px; margin-bottom: 15px;">
                 <li>ပြေစာပို့ရာတွင် ဝယ်ယူမည့် Game/Social Media ၏ အချက်အလက် (ID/Name/Link) တွဲပို့ပါ။</li>
-                <li>ဥပမာ - MLBB ဝယ်လျှင် In Game ID | Sever ID ထည့်ပေးပါ။</li>
+                <li>ဥပမာ - MLBB ဝယ်လျှင် In Game ID | Server ID ထည့်ပေးပါ။</li>
                 <li>ငွေလွှဲမှတ်ချက်တွင် "Shop" ဟုသာ ရေးပါ။ အခြားစာများရေးပါက လက်ခံမည်မဟုတ်ပါ။</li>
             </ul>
-            <div style="background: rgba(255, 59, 48, 0.15); padding: 10px; border-radius: 10px; text-align: center;">
-                <span style="color: var(--neon-red); font-size: 13px; font-weight: 800; text-shadow: 0 0 10px rgba(255,59,48,0.5);">ငွေအပြည့်လွဲမှသာ ဝယ်ယူသည့် Items ရောက်မည်!</span>
+            <div style="background: rgba(255, 69, 58, 0.18); padding: 11px; border-radius: 14px; text-align: center; border: 1px solid rgba(255, 69, 58, 0.28);">
+                <span style="color: #ff8a80; font-size: 13px; font-weight: 800;">ငွေအပြည့်လွှဲမှသာ ဝယ်ယူသည့် Items ရောက်မည်!</span>
             </div>
         </div>
 
-        <div style="background: rgba(20,20,20,0.6); border: 1px solid var(--glass-border); border-radius: 24px; padding: 22px; margin-bottom: 20px; backdrop-filter: blur(15px); box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        <!-- Receipt & Info Form -->
+        <div style="background: linear-gradient(145deg, rgba(34, 44, 68, 0.48), rgba(13, 17, 29, 0.72)); border: 1px solid var(--glass-border); border-radius: 26px; padding: 22px; margin-bottom: 20px; backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); box-shadow: var(--glass-shadow), var(--glass-highlight);">
             <input type="file" id="receipt-upload" style="display: none;" accept="image/*">
-            <div class="ripple-target" id="upload-box" onclick="document.getElementById('receipt-upload').click()" style="width: 100%; height: 110px; border: 2px dashed rgba(10,132,255,0.4); border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(10,132,255,0.05); margin-bottom: 18px; transition: 0.3s;">
-                <i class="fa-solid fa-cloud-arrow-up" style="font-size: 32px; margin-bottom: 10px; color: var(--blue-ios); filter: drop-shadow(0 0 10px rgba(10,132,255,0.4));"></i>
+            <div class="ripple-target" id="upload-box" onclick="document.getElementById('receipt-upload').click()" style="width: 100%; height: 112px; border: 2px dashed rgba(41, 230, 255, 0.42); border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(10, 132, 255, 0.08); margin-bottom: 18px;">
+                <i class="fa-solid fa-cloud-arrow-up" style="font-size: 30px; margin-bottom: 10px; color: var(--liquid-cyan); filter: drop-shadow(0 0 10px rgba(41, 230, 255, 0.45));"></i>
                 <span style="font-size: 13px; font-weight: 700; color: #fff;">ပြေစာပုံတင်ရန် နှိပ်ပါ</span>
             </div>
 
             <div style="position: relative;">
-                <span id="remove-preview-btn" onclick="resetUploadState()" style="display: none; position: absolute; top: -10px; right: -10px; background: var(--neon-red); color: white; width: 30px; height: 30px; border-radius: 50%; text-align: center; line-height: 30px; cursor: pointer; z-index: 10; font-weight: bold; box-shadow: 0 4px 10px rgba(255,59,48,0.5);">×</span>
+                <span id="remove-preview-btn" onclick="resetUploadState()" style="display: none; position: absolute; top: -10px; right: -10px; background: var(--neon-red); color: white; width: 32px; height: 32px; border-radius: 50%; text-align: center; line-height: 32px; cursor: pointer; z-index: 10; font-weight: bold; font-size: 18px; box-shadow: 0 6px 16px rgba(255, 69, 58, 0.5);">×</span>
             </div>
             
-            <img id="img-preview" alt="Preview" class="ripple-target" onclick="document.getElementById('receipt-upload').click()" style="width: 100%; border-radius: 16px; margin-bottom: 18px; display: none; border: 1px solid var(--glass-border); box-shadow: 0 5px 15px rgba(0,0,0,0.5);">
+            <img id="img-preview" alt="Preview" class="ripple-target" onclick="document.getElementById('receipt-upload').click()" style="width: 100%; border-radius: 18px; margin-bottom: 18px; display: none; border: 1px solid var(--glass-border); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);">
 
-            <textarea id="user-info" rows="3" placeholder="Game ID | User name | Link များကို ဤနေရာတွင် ရေးပေးပါ..." style="width: 100%; background: rgba(0,0,0,0.7); border: 1px solid rgba(255,255,255,0.15); border-radius: 16px; padding: 16px; color: white; font-size: 13px; outline: none; resize: none; transition: all 0.3s; margin-bottom: 5px; box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);"></textarea>
+            <textarea id="user-info" rows="3" placeholder="Game ID | User name | Link များကို ဤနေရာတွင် ရေးပေးပါ..." style="width: 100%; background: rgba(6, 10, 18, 0.68); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 18px; padding: 15px 16px; color: white; font-size: 13px; outline: none; resize: none; transition: all 0.3s ease; margin-bottom: 4px; box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.55);"></textarea>
             
-            <button class="ripple-target" id="send-btn" onclick="sendToTelegram()" style="width: 100%; background: linear-gradient(90deg, #0a84ff, #00f3ff); color: white; border: none; padding: 18px; border-radius: 18px; font-size: 15px; font-weight: 800; display: none; margin-top: 15px; box-shadow: 0 8px 25px rgba(10, 132, 255, 0.4); text-transform: uppercase; letter-spacing: 1px;">ယခုပို့မည်</button>
+            <button class="ripple-target" id="send-btn" onclick="sendToTelegram()" style="width: 100%; background: linear-gradient(135deg, #0a84ff, #29e6ff); color: #050811; border: none; padding: 17px; border-radius: 20px; font-size: 15px; font-weight: 800; display: none; margin-top: 15px; box-shadow: 0 10px 28px rgba(10, 132, 255, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.55); text-transform: uppercase; letter-spacing: 0.8px;">ယခုပို့မည်</button>
         </div>
     </main>
 
+    <!-- INFO TAB -->
     <main id="info-tab" class="content-section">
-        <div class="midnight-black-title" style="margin-top: 10px; font-size: 14px;">Contact Information</div>
+        <div class="midnight-black-title" style="margin-top: 6px; font-size: 14px;">Contact Information</div>
 
-        <a href="https://t.me/LaPa_PaBu" target="_blank" class="ripple-target" style="display: flex; align-items: center; background: linear-gradient(145deg, rgba(30,30,30,0.6), rgba(10,10,10,0.8)); padding: 20px; border-radius: 20px; margin-bottom: 15px; text-decoration: none; color: white; border: 1px solid var(--glass-border); box-shadow: 0 8px 20px rgba(0,0,0,0.4); backdrop-filter: blur(10px);">
-            <div style="background: rgba(10,132,255,0.1); width: 45px; height: 45px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 18px; border: 1px solid rgba(10,132,255,0.2);">
-                <i class="fa-solid fa-user-tie" style="font-size: 20px; color: var(--neon-blue); filter: drop-shadow(0 0 8px rgba(0,243,255,0.5));"></i>
+        <a href="https://t.me/LaPa_PaBu" target="_blank" class="ripple-target" style="display: flex; align-items: center; background: linear-gradient(135deg, rgba(36, 46, 68, 0.52), rgba(13, 17, 29, 0.72)); padding: 18px 20px; border-radius: 22px; margin-bottom: 14px; text-decoration: none; color: white; border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow), var(--glass-highlight); backdrop-filter: blur(22px) saturate(175%);">
+            <div style="background: rgba(41, 230, 255, 0.14); width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-right: 16px; border: 1px solid rgba(41, 230, 255, 0.28);">
+                <i class="fa-solid fa-user-tie" style="font-size: 20px; color: var(--liquid-cyan);"></i>
             </div>
-            <span style="font-size: 14px; font-weight: 600; letter-spacing: 0.5px;">Owner : @LaPa_PaBu</span>
+            <span style="font-size: 14px; font-weight: 600; letter-spacing: 0.4px;">Owner : @LaPa_PaBu</span>
         </a>
-        <a href="https://t.me/KixxZGame_Store" target="_blank" class="ripple-target" style="display: flex; align-items: center; background: linear-gradient(145deg, rgba(30,30,30,0.6), rgba(10,10,10,0.8)); padding: 20px; border-radius: 20px; margin-bottom: 15px; text-decoration: none; color: white; border: 1px solid var(--glass-border); box-shadow: 0 8px 20px rgba(0,0,0,0.4); backdrop-filter: blur(10px);">
-            <div style="background: rgba(10,132,255,0.1); width: 45px; height: 45px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 18px; border: 1px solid rgba(10,132,255,0.2);">
-                <i class="fa-solid fa-bullhorn" style="font-size: 20px; color: var(--neon-blue); filter: drop-shadow(0 0 8px rgba(0,243,255,0.5));"></i>
+        <a href="https://t.me/KixxZGame_Store" target="_blank" class="ripple-target" style="display: flex; align-items: center; background: linear-gradient(135deg, rgba(36, 46, 68, 0.52), rgba(13, 17, 29, 0.72)); padding: 18px 20px; border-radius: 22px; margin-bottom: 14px; text-decoration: none; color: white; border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow), var(--glass-highlight); backdrop-filter: blur(22px) saturate(175%);">
+            <div style="background: rgba(41, 230, 255, 0.14); width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-right: 16px; border: 1px solid rgba(41, 230, 255, 0.28);">
+                <i class="fa-solid fa-bullhorn" style="font-size: 20px; color: var(--liquid-cyan);"></i>
             </div>
-            <span style="font-size: 14px; font-weight: 600; letter-spacing: 0.5px;">Channel : @KixxZGame_Store</span>
+            <span style="font-size: 14px; font-weight: 600; letter-spacing: 0.4px;">Channel : @KixxZGame_Store</span>
         </a>
-        <a href="https://t.me/KinnaraMarket_bot" target="_blank" class="ripple-target" style="display: flex; align-items: center; background: linear-gradient(145deg, rgba(30,30,30,0.6), rgba(10,10,10,0.8)); padding: 20px; border-radius: 20px; margin-bottom: 15px; text-decoration: none; color: white; border: 1px solid var(--glass-border); box-shadow: 0 8px 20px rgba(0,0,0,0.4); backdrop-filter: blur(10px);">
-            <div style="background: rgba(10,132,255,0.1); width: 45px; height: 45px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 18px; border: 1px solid rgba(10,132,255,0.2);">
-                <i class="fa-solid fa-robot" style="font-size: 20px; color: var(--neon-blue); filter: drop-shadow(0 0 8px rgba(0,243,255,0.5));"></i>
+        <a href="https://t.me/KinnaraMarket_bot" target="_blank" class="ripple-target" style="display: flex; align-items: center; background: linear-gradient(135deg, rgba(36, 46, 68, 0.52), rgba(13, 17, 29, 0.72)); padding: 18px 20px; border-radius: 22px; margin-bottom: 14px; text-decoration: none; color: white; border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow), var(--glass-highlight); backdrop-filter: blur(22px) saturate(175%);">
+            <div style="background: rgba(41, 230, 255, 0.14); width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-right: 16px; border: 1px solid rgba(41, 230, 255, 0.28);">
+                <i class="fa-solid fa-robot" style="font-size: 20px; color: var(--liquid-cyan);"></i>
             </div>
-            <span style="font-size: 14px; font-weight: 600; letter-spacing: 0.5px;">Bot : @KinnaraMarket_bot</span>
+            <span style="font-size: 14px; font-weight: 600; letter-spacing: 0.4px;">Bot : @KinnaraMarket_bot</span>
         </a>
     </main>
 
+    <!-- LIQUID GLASS BOTTOM NAVIGATION -->
     <nav class="bottom-nav">
-        <div class="nav-item ripple-target active" onclick="switchTab('home-tab', this)">
+        <div class="nav-pill-indicator" id="nav-pill"></div>
+        <div class="nav-item active" onclick="switchTab('home-tab', this, 0)">
             <i class="fa-solid fa-layer-group"></i><span>Home</span>
         </div>
-        <div class="nav-item ripple-target" onclick="switchTab('buy-tab', this)">
+        <div class="nav-item" onclick="switchTab('buy-tab', this, 1)">
             <i class="fa-solid fa-cart-shopping"></i><span>ဝယ်ယူရန်</span>
         </div>
-        <div class="nav-item ripple-target" onclick="switchTab('info-tab', this)">
+        <div class="nav-item" onclick="switchTab('info-tab', this, 2)">
             <i class="fa-solid fa-circle-info"></i><span>Info</span>
         </div>
     </nav>
 
     <script>
-        const tg = window.Telegram.WebApp;
-        tg.expand();
-        const user = tg.initDataUnsafe?.user;
+        const tg = window.Telegram?.WebApp;
+        if (tg) {
+            tg.expand();
+        }
+        const user = tg?.initDataUnsafe?.user;
         const tgUserName = user ? (user.first_name + (user.last_name ? " " + user.last_name : "")) : "Customer (Web)";
         const tgUserId = user ? user.id : null;
         const tgUsernameTag = user?.username ? `(@${user.username})` : "";
 
         const sections = document.querySelectorAll('.content-section');
         const navItems = document.querySelectorAll('.nav-item');
+        const navPill = document.getElementById('nav-pill');
 
-        function switchTab(tabId, el) {
+        // Selected items cart state
+        let selectedItems = [];
+
+        function parsePriceNumber(priceStr) {
+            const cleaned = String(priceStr).replace(/[^0-9]/g, '');
+            return parseInt(cleaned, 10) || 0;
+        }
+
+        function formatKs(num) {
+            return Number(num || 0).toLocaleString('en-US') + ' Ks';
+        }
+
+        function selectItemAndGoPayment(name, costText) {
+            const cleanName = name.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+            const unitPrice = parsePriceNumber(costText);
+
+            const existingIndex = selectedItems.findIndex(item => item.name === cleanName && item.unitPrice === unitPrice);
+            if (existingIndex > -1) {
+                selectedItems[existingIndex].qty += 1;
+            } else {
+                selectedItems.push({
+                    id: Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                    name: cleanName,
+                    unitPrice: unitPrice,
+                    costLabel: costText.trim(),
+                    qty: 1
+                });
+            }
+
+            renderSelectedItems();
+            const buyTabBtn = navItems[1];
+            switchTab('buy-tab', buyTabBtn, 1);
+        }
+
+        function updateItemQty(id, delta) {
+            const idx = selectedItems.findIndex(item => item.id === id);
+            if (idx === -1) return;
+            selectedItems[idx].qty += delta;
+            if (selectedItems[idx].qty <= 0) {
+                selectedItems.splice(idx, 1);
+            }
+            renderSelectedItems();
+        }
+
+        function removeSelectedItem(id) {
+            selectedItems = selectedItems.filter(item => item.id !== id);
+            renderSelectedItems();
+        }
+
+        function clearAllSelectedItems() {
+            selectedItems = [];
+            renderSelectedItems();
+        }
+
+        function renderSelectedItems() {
+            const box = document.getElementById('selected-items-section');
+            const listEl = document.getElementById('selected-items-list');
+            const countBadge = document.getElementById('selected-total-count');
+            const grandTotalEl = document.getElementById('selected-grand-total');
+
+            if (!selectedItems.length) {
+                box.style.display = 'none';
+                listEl.innerHTML = '';
+                countBadge.innerText = '0 ခု';
+                grandTotalEl.innerText = '0 Ks';
+                return;
+            }
+
+            box.style.display = 'block';
+            let totalQty = 0;
+            let grandTotal = 0;
+
+            listEl.innerHTML = selectedItems.map(item => {
+                const lineTotal = item.unitPrice * item.qty;
+                totalQty += item.qty;
+                grandTotal += lineTotal;
+
+                return `
+                    <div class="selected-item-row">
+                        <div class="selected-item-info">
+                            <div class="selected-item-name">${escapeHtml(item.name)}</div>
+                            <div class="selected-item-sub">${item.qty} ခု × ${formatKs(item.unitPrice)} = ${formatKs(lineTotal)}</div>
+                        </div>
+                        <div class="qty-controls">
+                            <button type="button" class="qty-btn" onclick="updateItemQty('${item.id}', -1)" title="လျှော့ရန်">−</button>
+                            <span class="qty-num">${item.qty}</span>
+                            <button type="button" class="qty-btn" onclick="updateItemQty('${item.id}', 1)" title="တိုးရန်">+</button>
+                        </div>
+                        <button type="button" class="remove-item-x" onclick="removeSelectedItem('${item.id}')" title="ပြန်ဖျက်ရန်" aria-label="Remove item">×</button>
+                    </div>
+                `;
+            }).join('');
+
+            countBadge.innerText = `${totalQty} ခု`;
+            grandTotalEl.innerText = formatKs(grandTotal);
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function switchTab(tabId, el, tabIndex = 0) {
             sections.forEach(s => s.classList.remove('active'));
             navItems.forEach(i => i.classList.remove('active'));
             
             document.getElementById(tabId).classList.add('active');
-            el.classList.add('active');
+            if (el) el.classList.add('active');
+            if (navPill) {
+                navPill.style.transform = `translateX(${tabIndex * 100}%)`;
+            }
             
-            if(tabId === 'home-tab') showView('home-main');
+            if (tabId === 'home-tab') showView('home-main');
+            if (tabId === 'buy-tab') renderSelectedItems();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function showView(viewId) {
             document.querySelectorAll('.home-view').forEach(v => v.classList.remove('active-view'));
-            document.getElementById(viewId).classList.add('active-view');
+            const targetView = document.getElementById(viewId);
+            if (targetView) {
+                targetView.classList.add('active-view');
+            }
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function goToPayment() {
-            const buyTabBtn = document.querySelectorAll('.nav-item')[1];
-            switchTab('buy-tab', buyTabBtn);
-        }
-
         function copyValue(val, el) {
-            navigator.clipboard.writeText(val);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(val).catch(() => {});
+            }
             const hint = el.querySelector('.copy-text');
             hint.innerText = "Copied!";
-            hint.style.color = "#fff";
-            hint.style.background = "var(--blue-ios)";
+            hint.style.color = "#050811";
+            hint.style.background = "linear-gradient(135deg, #29e6ff, #0a84ff)";
             setTimeout(() => { 
                 hint.innerText = "Copy"; 
-                hint.style.color = "var(--blue-ios)"; 
-                hint.style.background = "rgba(10,132,255,0.15)";
+                hint.style.color = "var(--liquid-cyan)"; 
+                hint.style.background = "rgba(10, 132, 255, 0.18)";
             }, 2000);
         }
 
+        // Populate Dynamic Lists Cleanly
+        function populateLists() {
+            const ghIconHTML = '<img src="https://i.ibb.co/n8LPWL06/is-godhuman-even-good-v0-ovttx5v7fs4f1-1775764911122edit.jpg" alt="Godhuman" class="small-gh-icon">';
+
+            const bloxPrices1 = [
+                { plain: "1 Mythical + Lv Max + GodHuman", desc: `1 Mythical + Lv Max +${ghIconHTML}`, cost: "1,500Ks" },
+                { plain: "2 Mythical + Lv Max + GodHuman", desc: `2 Mythical + Lv Max +${ghIconHTML}`, cost: "1,800Ks" },
+                { plain: "3 Mythical + Lv Max + GodHuman", desc: `3 Mythical + Lv Max +${ghIconHTML}`, cost: "2,500Ks" },
+                { plain: "5 Mythical + Lv Max + GodHuman", desc: `5 Mythical + Lv Max +${ghIconHTML}`, cost: "4,500Ks" },
+                { plain: "6 Mythical + Lv Max + GodHuman", desc: `6 Mythical + Lv Max +${ghIconHTML}`, cost: "5,400Ks" },
+                { plain: "8 Mythical + Lv Max + GodHuman", desc: `8 Mythical + Lv Max +${ghIconHTML}`, cost: "7,500Ks" },
+                { plain: "9 Mythical + Lv Max + GodHuman", desc: `9 Mythical + Lv Max +${ghIconHTML}`, cost: "9,000Ks" },
+                { plain: "10 Mythical + Lv Max + GodHuman", desc: `10 Mythical + Lv Max +${ghIconHTML}`, cost: "11,000Ks" },
+                { plain: "11 Mythical + Lv Max + GodHuman + (secret-items)", desc: `11 Mythical + Lv Max +${ghIconHTML} + (secret-items)`, cost: "21,500Ks" }
+            ];
+            document.getElementById('blox-mythical-container').innerHTML = bloxPrices1.map(item => `
+                <div class="horizontal-card ripple-target" onclick="selectItemAndGoPayment(${JSON.stringify(item.plain)}, '${item.cost}')">
+                    <div class="h-title"><i class="fa-solid fa-fire" style="color: #ff453a; margin-right: 6px;"></i> ${item.desc}</div>
+                    <div class="h-price">${item.cost}</div>
+                </div>
+            `).join('');
+
+            const otherPrices = [
+                { desc: "Cyborg FG + CDK + Soul Guitar 80% + GodHuman", cost: "5,500Ks" },
+                { desc: "Ghoul FG + CDK + Soul Guitar 80% + GodHuman", cost: "5,500Ks" },
+                { desc: "Shark FG + CDK + Soul Guitar 80% + GodHuman", cost: "5,500Ks" },
+                { desc: "Angel FG + CDK + Soul Guitar 95% + GodHuman", cost: "5,500Ks" },
+                { desc: "Random Race FG + GodHuman + CDK", cost: "5,500Ks" },
+                { desc: "CDK + GodHuman + Soul Guitar + MM Random", cost: "3,500Ks" },
+                { desc: "CDK + GodHuman", cost: "2,500Ks" }
+            ];
+            document.getElementById('blox-other-container').innerHTML = otherPrices.map(item => `
+                <div class="horizontal-card ripple-target" onclick="selectItemAndGoPayment(${JSON.stringify(item.desc)}, '${item.cost}')">
+                    <div class="h-title"><i class="fa-solid fa-bolt" style="color: #ff9f0a; margin-right: 6px;"></i> ${item.desc}</div>
+                    <div class="h-price">${item.cost}</div>
+                </div>
+            `).join('');
+
+            const mlbbPrices = [
+                { d: "11", p: "1,000" }, { d: "22", p: "1,800" }, { d: "33", p: "2,700" },
+                { d: "44", p: "3,700" }, { d: "86", p: "5,400" }, { d: "172", p: "10,900" },
+                { d: "257", p: "15,700" }, { d: "343", p: "21,500" }, { d: "429", p: "26,450" },
+                { d: "515", p: "31,850" }, { d: "600", p: "36,700" }, { d: "706", p: "42,550" },
+                { d: "878", p: "53,300" }, { d: "963", p: "58,200" }
+            ];
+            document.getElementById('mlbb-container').innerHTML += mlbbPrices.map(item => `
+                <div class="price-card ripple-target" onclick="selectItemAndGoPayment('MLBB Dia ${item.d}', '${item.p} Ks')">
+                    <img src="https://i.ibb.co/PsgwwtMg/file-00000000d23471fabfdffe8f6a1ae135.png" alt="Dia">
+                    <div class="p-amt">Dia ${item.d}</div>
+                    <div class="p-cost">${item.p} Ks</div>
+                </div>
+            `).join('');
+
+            const pubgPrices = [
+                { u: "60", p: "4,400" }, { u: "120", p: "8,600" }, { u: "180", p: "12,900" },
+                { u: "325", p: "21,000" }, { u: "385", p: "25,200" }, { u: "445", p: "28,300" },
+                { u: "660", p: "41,700" }, { u: "985", p: "62,600" }, { u: "1320", p: "83,300" },
+                { u: "1800", p: "105,800" }
+            ];
+            document.getElementById('pubg-container').innerHTML = pubgPrices.map(item => `
+                <div class="price-card ripple-target" onclick="selectItemAndGoPayment('PUBG UC ${item.u}', '${item.p} Ks')">
+                    <img src="https://i.ibb.co/G3Np0HmP/file-0000000036d871faad98d3f3c563bcf1.png" alt="UC">
+                    <div class="p-amt">UC ${item.u}</div>
+                    <div class="p-cost">${item.p} Ks</div>
+                </div>
+            `).join('');
+
+            const starPrices = [
+                { s: "50", p: "3,600" }, { s: "75", p: "5,300" }, { s: "100", p: "6,900" },
+                { s: "150", p: "10,300" }, { s: "175", p: "12,000" }, { s: "200", p: "13,800" },
+                { s: "250", p: "17,100" }, { s: "300", p: "20,500" }, { s: "500", p: "34,200" },
+                { s: "1,000", p: "68,200" }
+            ];
+            document.getElementById('star-container').innerHTML += starPrices.map(item => `
+                <div class="price-card ripple-target" onclick="selectItemAndGoPayment('Telegram Star ${item.s}', '${item.p} Ks')">
+                    <img src="https://i.ibb.co/x88dpFHY/Picsart-26-04-01-23-18-30-377.png" alt="Star">
+                    <div class="p-amt">Star ${item.s}</div><div class="p-cost">${item.p} Ks</div>
+                </div>
+            `).join('');
+
+            const giftPrices = [
+                { e: "🧸", n: "ဝက်ဝံရုပ်", p: "1,200" }, { e: "💝", n: "အသည်း", p: "1,200" },
+                { e: "🎁", n: "Lucky Box", p: "2,400" }, { e: "🌹", n: "နှင်းဆီပန်း", p: "2,400" },
+                { e: "🎂", n: "Cake", p: "3,700" }, { e: "💐", n: "ပန်း", p: "3,700" },
+                { e: "🍾", n: "ပုလင်း", p: "3,700" }, { e: "🚀", n: "Rocket", p: "3,700" },
+                { e: "🏆", n: "ရွှေဖလား", p: "7,000" }, { e: "💎", n: "Diamond", p: "7,000" },
+                { e: "💍", n: "လက်စွပ်", p: "7,000" }
+            ];
+            document.getElementById('gift-container').innerHTML = giftPrices.map(item => `
+                <div class="price-card ripple-target" onclick="selectItemAndGoPayment('TG Gift: ${item.n}', '${item.p} Ks')">
+                    <span class="emoji-icon">${item.e}</span>
+                    <div class="p-amt">${item.n}</div><div class="p-cost">${item.p} Ks</div>
+                </div>
+            `).join('');
+
+            const mmSubPrices = [
+                { s: "50", p: "500" }, { s: "100", p: "900" }, { s: "200", p: "1,300" },
+                { s: "300", p: "1,800" }, { s: "400", p: "2,300" }, { s: "500", p: "2,900" },
+                { s: "600", p: "3,400" }, { s: "700", p: "3,900" }, { s: "800", p: "4,400" },
+                { s: "900", p: "5,000" }, { s: "1K", p: "5,500" }
+            ];
+            document.getElementById('mm-sub-container').innerHTML = mmSubPrices.map(item => `
+                <div class="price-card ripple-target" onclick="selectItemAndGoPayment('MM Sub ${item.s}', '${item.p} Ks')">
+                    <img src="https://i.ibb.co/Z6B96XGf/6ee1ff69dd2165d51cedf840b01e07e8.jpg" style="border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.25);" alt="MM">
+                    <div class="p-amt">MM Sub ${item.s}</div><div class="p-cost">${item.p} Ks</div>
+                </div>
+            `).join('');
+
+            const engSubPrices = [
+                { s: "50", p: "400" }, { s: "100", p: "600" }, { s: "200", p: "800" },
+                { s: "300", p: "1,000" }, { s: "400", p: "1,300" }, { s: "500", p: "1,500" },
+                { s: "600", p: "1,700" }, { s: "700", p: "1,900" }, { s: "800", p: "2,200" },
+                { s: "900", p: "2,300" }, { s: "1K", p: "2,500" }
+            ];
+            document.getElementById('eng-sub-container').innerHTML = engSubPrices.map(item => `
+                <div class="price-card ripple-target" onclick="selectItemAndGoPayment('Eng Sub ${item.s}', '${item.p} Ks')">
+                    <img src="https://i.ibb.co/RpTLKnmM/337a27d282b3b04c744209040942e3cc.jpg" style="border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.25);" alt="USA">
+                    <div class="p-amt">Eng Sub ${item.s}</div><div class="p-cost">${item.p} Ks</div>
+                </div>
+            `).join('');
+
+            const tkLike = [
+                { a: "50", p: "100" }, { a: "100", p: "150" }, { a: "200", p: "250" },
+                { a: "300", p: "350" }, { a: "400", p: "450" }, { a: "500", p: "550" },
+                { a: "600", p: "650" }, { a: "700", p: "800" }, { a: "800", p: "900" },
+                { a: "900", p: "1,000" }, { a: "1K", p: "1,200" }
+            ];
+            document.getElementById('tk-like-container').innerHTML = tkLike.map(i => `
+                <div class="price-card ripple-target" onclick="selectItemAndGoPayment('Tiktok Like ${i.a}', '${i.p} Ks')">
+                    <div class="p-amt">Like ${i.a}</div><div class="p-cost">${i.p} Ks</div>
+                </div>
+            `).join('');
+
+            const tkFol = [
+                { a: "100", p: "1,600" }, { a: "200", p: "3,000" }, { a: "300", p: "4,400" },
+                { a: "400", p: "5,800" }, { a: "500", p: "7,200" }, { a: "600", p: "8,600" },
+                { a: "700", p: "10,000" }, { a: "800", p: "11,500" }, { a: "900", p: "12,800" },
+                { a: "1K", p: "14,200" }
+            ];
+            document.getElementById('tk-fol-container').innerHTML = tkFol.map(i => `
+                <div class="price-card ripple-target" onclick="selectItemAndGoPayment('Tiktok Follower ${i.a}', '${i.p} Ks')">
+                    <div class="p-amt">Follower ${i.a}</div><div class="p-cost">${i.p} Ks</div>
+                </div>
+            `).join('');
+
+            const tkView = [
+                { a: "1K", p: "2,500" }, { a: "2K", p: "4,900" }, { a: "3K", p: "7,300" },
+                { a: "4K", p: "9,700" }, { a: "5K", p: "11,100" }, { a: "6K", p: "14,400" },
+                { a: "7K", p: "16,800" }, { a: "8K", p: "19,200" }, { a: "9K", p: "21,600" },
+                { a: "10K", p: "24,000" }
+            ];
+            document.getElementById('tk-view-container').innerHTML = tkView.map(i => `
+                <div class="price-card ripple-target" onclick="selectItemAndGoPayment('Tiktok View ${i.a}', '${i.p} Ks')">
+                    <div class="p-amt">View ${i.a}</div><div class="p-cost">${i.p} Ks</div>
+                </div>
+            `).join('');
+
+            const ytSub = [
+                { a: "100", p: "9,300" }, { a: "200", p: "18,400" }, { a: "300", p: "27,600" },
+                { a: "400", p: "36,800" }, { a: "500", p: "45,800" }, { a: "600", p: "55,100" },
+                { a: "700", p: "64,300" }, { a: "800", p: "73,400" }, { a: "900", p: "82,600" },
+                { a: "1K", p: "91,700" }
+            ];
+            document.getElementById('yt-sub-container').innerHTML = ytSub.map(i => `
+                <div class="price-card ripple-target" onclick="selectItemAndGoPayment('Youtube Sub ${i.a}', '${i.p} Ks')">
+                    <div class="p-amt">Sub ${i.a}</div><div class="p-cost">${i.p} Ks</div>
+                </div>
+            `).join('');
+        }
+
         window.onload = function() {
+            populateLists();
+            renderSelectedItems();
+
             const modal = document.getElementById('ads-modal');
             const adsBtn = document.getElementById('ads-btn');
             
@@ -1035,25 +1857,25 @@
                 let timeLeft = 5;
                 const timer = setInterval(() => {
                     timeLeft--;
-                    if(timeLeft > 0) {
+                    if (timeLeft > 0) {
                         adsBtn.innerText = `စောင့်ပါ (${timeLeft})`;
                     } else {
                         clearInterval(timer);
                         adsBtn.innerText = "OK";
                         adsBtn.disabled = false;
-                        adsBtn.style.background = "linear-gradient(90deg, #0a84ff, #00f3ff)";
-                        adsBtn.style.color = "white";
+                        adsBtn.style.background = "linear-gradient(135deg, #0a84ff, #29e6ff)";
+                        adsBtn.style.color = "#050811";
                         adsBtn.style.cursor = "pointer";
-                        adsBtn.style.boxShadow = "0 8px 25px rgba(10, 132, 255, 0.4)";
+                        adsBtn.style.boxShadow = "0 10px 26px rgba(10, 132, 255, 0.45)";
                         
                         adsBtn.onclick = function() {
                             modal.style.opacity = '0';
                             modal.style.pointerEvents = 'none';
-                            modal.firstElementChild.style.transform = 'scale(0.9)';
-                        }
+                            modal.firstElementChild.style.transform = 'scale(0.92)';
+                        };
                     }
                 }, 1000);
-            }, 800);
+            }, 600);
         };
 
         const fileInput = document.getElementById('receipt-upload');
@@ -1063,7 +1885,7 @@
 
         fileInput.onchange = function(e) {
             const file = e.target.files[0];
-            if(file) {
+            if (file) {
                 const reader = new FileReader();
                 reader.onload = function(event) {
                     preview.src = event.target.result;
@@ -1071,10 +1893,10 @@
                     uploadBox.style.display = 'none';
                     sendBtn.style.display = 'block';
                     document.getElementById('remove-preview-btn').style.display = 'block'; 
-                }
+                };
                 reader.readAsDataURL(file);
             }
-        }
+        };
 
         function resetUploadState() {
             fileInput.value = '';
@@ -1083,13 +1905,26 @@
             sendBtn.style.display = 'none';
             sendBtn.disabled = false;
             sendBtn.innerHTML = 'ယခုပို့မည်';
-            sendBtn.style.background = 'linear-gradient(90deg, #0a84ff, #00f3ff)';
+            sendBtn.style.background = 'linear-gradient(135deg, #0a84ff, #29e6ff)';
+            sendBtn.style.color = '#050811';
             document.getElementById('user-info').value = '';
             const removeBtn = document.getElementById('remove-preview-btn');
-            if(removeBtn) removeBtn.style.display = 'none';
+            if (removeBtn) removeBtn.style.display = 'none';
         }
 
-        // --- UPDATED TELEGRAM MESSAGE FORMATTING ---
+        function buildSelectedSummaryText() {
+            if (!selectedItems.length) return '';
+            let totalQty = 0;
+            let grandTotal = 0;
+            const lines = selectedItems.map(item => {
+                const lineTotal = item.unitPrice * item.qty;
+                totalQty += item.qty;
+                grandTotal += lineTotal;
+                return `• ${item.name} (x${item.qty}) - ${formatKs(lineTotal)}`;
+            });
+            return `ဝယ်ယူထားသော Items (${totalQty} ခု):\n${lines.join('\n')}\nစုစုပေါင်း: ${formatKs(grandTotal)}\n\n`;
+        }
+
         async function sendToTelegram() {
             const BOT_TOKEN = '8666396262:AAE9E39Td3mLkQTD7EvbDPGPrynAiFJIfsY'; 
             const OWNER_CHAT_ID = '2006437268'; 
@@ -1097,7 +1932,7 @@
             const userDescription = document.getElementById('user-info').value.trim();
 
             if (!userDescription) {
-                alert("ဝယ်ယူသည့် Game ၏ အချက်အလက် (ID | Sever) များကို Description တွင် ရေးပေးပါ");
+                alert("ဝယ်ယူသည့် Game ၏ အချက်အလက် (ID | Server) များကို Description တွင် ရေးပေးပါ");
                 document.getElementById('user-info').focus();
                 return;
             }
@@ -1108,13 +1943,14 @@
 
             sendBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ပို့နေပါသည်...';
             sendBtn.disabled = true;
-            sendBtn.style.background = 'rgba(255,255,255,0.2)';
+            sendBtn.style.background = 'rgba(255, 255, 255, 0.2)';
+            sendBtn.style.color = '#ffffff';
             sendBtn.style.boxShadow = 'none';
 
             const currentTime = new Date().toLocaleString('en-US', { timeZone: 'Asia/Yangon' });
+            const itemsSummary = buildSelectedSummaryText();
 
-            // 1. Message to Admin (Owner)
-            const adminCaption = `စာရောက်လာပါ\n\nပို့သူ - ${tgUserName} ${tgUsernameTag}\nအချိန် - ${currentTime}\nအကြောင်းအရာ - \n${userDescription}`;
+            const adminCaption = `စာရောက်လာပါ\n\nပို့သူ - ${tgUserName} ${tgUsernameTag}\nအချိန် - ${currentTime}\n${itemsSummary}အကြောင်းအရာ - \n${userDescription}`;
 
             const replyMarkup = {
                 inline_keyboard: [
@@ -1134,14 +1970,13 @@
 
             try {
                 const responseOwner = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
-                    method: 'POST', body: formDataOwner
+                    method: 'POST',
+                    body: formDataOwner
                 });
 
                 if (responseOwner.ok) {
                     if (tgUserId && tgUserId != OWNER_CHAT_ID) {
-                        
-                        // 2. Message sent back to Customer
-                        const customerCaption = `✅ Admin မှ ငွေစစ်ပေးပါမည်။ စောင့်ဆိုင်းပေးပါ။\n\n🛍 သင်ဝယ်ယူထားသော အကြောင်းအရာ: \n${userDescription}\n\n🕒 အချိန်: ${currentTime}\n👤 Customer Name: ${tgUserName}`;
+                        const customerCaption = `✅ Admin မှ ငွေစစ်ပေးပါမည်။ စောင့်ဆိုင်းပေးပါ။\n\n🛍 သင်ဝယ်ယူထားသော အကြောင်းအရာ:\n${itemsSummary}${userDescription}\n\n🕒 အချိန်: ${currentTime}\n👤 Customer Name: ${tgUserName}`;
 
                         const formDataCustomer = new FormData();
                         formDataCustomer.append('chat_id', tgUserId);
@@ -1149,23 +1984,27 @@
                         formDataCustomer.append('caption', customerCaption);
                         
                         fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
-                            method: 'POST', body: formDataCustomer
+                            method: 'POST',
+                            body: formDataCustomer
                         });
                     }
                     sendBtn.innerHTML = '<i class="fa-solid fa-check"></i> ပို့ပြီးပါပြီ';
-                    sendBtn.style.background = 'linear-gradient(90deg, #32d74b, #28a745)';
-                    sendBtn.style.boxShadow = '0 8px 25px rgba(50, 215, 75, 0.4)';
+                    sendBtn.style.background = 'linear-gradient(135deg, #32d74b, #28a745)';
+                    sendBtn.style.color = '#ffffff';
+                    sendBtn.style.boxShadow = '0 10px 26px rgba(50, 215, 75, 0.42)';
                 } else {
                     alert("Error: ပို့လို့မရပါ။ Connection စစ်ဆေးပါ။");
                     sendBtn.disabled = false;
                     sendBtn.innerHTML = 'ယခုပို့မည်';
-                    sendBtn.style.background = 'linear-gradient(90deg, #0a84ff, #00f3ff)';
+                    sendBtn.style.background = 'linear-gradient(135deg, #0a84ff, #29e6ff)';
+                    sendBtn.style.color = '#050811';
                 }
             } catch (err) {
                 alert("အင်တာနက်ချိတ်ဆက်မှု မရှိပါ");
                 sendBtn.disabled = false;
                 sendBtn.innerHTML = 'ယခုပို့မည်';
-                sendBtn.style.background = 'linear-gradient(90deg, #0a84ff, #00f3ff)';
+                sendBtn.style.background = 'linear-gradient(135deg, #0a84ff, #29e6ff)';
+                sendBtn.style.color = '#050811';
             }
         }
     </script>
