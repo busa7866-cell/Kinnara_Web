@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="my">
 <head>
@@ -26,6 +27,7 @@
             --neon-red: #ff453a;
             --neon-orange: #ff9f0a;
             --neon-green: #32d74b;
+            --neon-purple: #bf5af2;
 
             --ease-liquid: cubic-bezier(0.16, 1, 0.3, 1);
             --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -79,7 +81,7 @@
             height: 320px;
             top: 35%;
             right: -100px;
-            background: radial-gradient(circle, rgba(110, 123, 255, 0.5), rgba(10, 132, 255, 0.15) 70%, transparent);
+            background: radial-gradient(circle, rgba(191, 90, 242, 0.5), rgba(10, 132, 255, 0.15) 70%, transparent);
             animation: liquidDrift2 18s var(--ease-liquid) infinite alternate;
         }
 
@@ -175,7 +177,8 @@
         }
         .content-section.active {
             display: block;
-            animation: liquidPageEnter 0.4s var(--ease-liquid) forwards;
+            animation: liquidPageEnter 0.42s var(--ease-liquid) forwards;
+            will-change: transform, opacity, filter;
         }
 
         .home-view {
@@ -183,17 +186,18 @@
         }
         .home-view.active-view {
             display: block;
-            animation: liquidViewSlide 0.36s var(--ease-liquid) forwards;
+            animation: liquidViewSlide 0.38s var(--ease-liquid) forwards;
+            will-change: transform, opacity, filter;
         }
 
         @keyframes liquidPageEnter {
-            0% { opacity: 0; transform: translateY(14px) scale(0.98); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
+            0% { opacity: 0; transform: translateY(16px) scale(0.975); filter: blur(6px); }
+            100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
         }
 
         @keyframes liquidViewSlide {
-            0% { opacity: 0; transform: translateY(18px) scale(0.97); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
+            0% { opacity: 0; transform: translateX(14px) translateY(12px) scale(0.975); filter: blur(5px); }
+            100% { opacity: 1; transform: translateX(0) translateY(0) scale(1); filter: blur(0); }
         }
 
         .welcome-glass-banner {
@@ -303,12 +307,13 @@
             text-transform: uppercase;
         }
 
+        /* DANGER / CRITICAL NEON RED BLOCK */
         .danger-note-block {
-            background: linear-gradient(135deg, rgba(255, 69, 58, 0.18), rgba(20, 24, 36, 0.62));
+            background: linear-gradient(135deg, rgba(255, 69, 58, 0.18), rgba(20, 24, 36, 0.65));
             backdrop-filter: blur(22px) saturate(170%);
             -webkit-backdrop-filter: blur(22px) saturate(170%);
             color: #ffd6d3;
-            border: 1px solid rgba(255, 69, 58, 0.3);
+            border: 1px solid rgba(255, 69, 58, 0.45);
             border-left: 4px solid var(--neon-red);
             padding: 16px;
             border-radius: 20px;
@@ -319,7 +324,7 @@
             display: flex;
             gap: 12px;
             align-items: flex-start;
-            box-shadow: var(--glass-shadow), var(--glass-highlight);
+            box-shadow: 0 10px 30px rgba(255, 69, 58, 0.15), var(--glass-highlight);
         }
 
         @keyframes pulseTime {
@@ -332,6 +337,53 @@
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 14px;
+        }
+
+        /* DIVIDER & TIER STYLES */
+        .section-divider {
+            grid-column: span 2;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 12px 0 6px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            color: #e2e8f0;
+        }
+        .section-divider::before,
+        .section-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+        }
+        .section-divider.div-pass {
+            border-color: rgba(255, 159, 10, 0.35);
+            color: #ffb340;
+            background: rgba(255, 159, 10, 0.08);
+        }
+        .section-divider.div-2x {
+            border-color: rgba(191, 90, 242, 0.42);
+            color: #d896ff;
+            background: rgba(191, 90, 242, 0.09);
+        }
+        .section-divider.div-normal {
+            border-color: rgba(41, 230, 255, 0.38);
+            color: #29e6ff;
+            background: rgba(41, 230, 255, 0.08);
+        }
+        .section-divider.div-special {
+            border-color: rgba(50, 215, 75, 0.38);
+            color: #63e679;
+            background: rgba(50, 215, 75, 0.08);
         }
 
         .price-card {
@@ -347,6 +399,27 @@
             border: 1px solid var(--glass-border);
             box-shadow: var(--glass-shadow), var(--glass-highlight);
             text-align: center;
+        }
+
+        .price-card.tier-pass {
+            background: linear-gradient(155deg, rgba(255, 159, 10, 0.16), rgba(14, 18, 30, 0.78));
+            border-color: rgba(255, 159, 10, 0.36);
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.62), 0 0 18px rgba(255, 159, 10, 0.12), var(--glass-highlight);
+        }
+        .price-card.tier-2x {
+            background: linear-gradient(155deg, rgba(191, 90, 242, 0.17), rgba(14, 18, 30, 0.78));
+            border-color: rgba(191, 90, 242, 0.38);
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.62), 0 0 18px rgba(191, 90, 242, 0.14), var(--glass-highlight);
+        }
+        .price-card.tier-normal {
+            background: linear-gradient(155deg, rgba(10, 132, 255, 0.15), rgba(12, 17, 28, 0.76));
+            border-color: rgba(41, 230, 255, 0.32);
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.62), 0 0 16px rgba(41, 230, 255, 0.11), var(--glass-highlight);
+        }
+        .price-card.tier-special {
+            background: linear-gradient(155deg, rgba(50, 215, 75, 0.14), rgba(12, 17, 28, 0.76));
+            border-color: rgba(50, 215, 75, 0.34);
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.62), 0 0 16px rgba(50, 215, 75, 0.11), var(--glass-highlight);
         }
 
         .price-card img {
@@ -599,6 +672,41 @@
             text-shadow: 0 0 12px rgba(255, 214, 10, 0.35);
         }
 
+        /* SCROLL TO TOP FAB */
+        #scroll-top-btn {
+            position: fixed;
+            right: 20px;
+            bottom: 112px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, rgba(41, 230, 255, 0.26), rgba(14, 22, 38, 0.84));
+            backdrop-filter: blur(24px) saturate(190%);
+            -webkit-backdrop-filter: blur(24px) saturate(190%);
+            border: 1px solid rgba(41, 230, 255, 0.48);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65), 0 0 20px rgba(41, 230, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            cursor: pointer;
+            z-index: 1950;
+            opacity: 0;
+            transform: translateY(18px) scale(0.86);
+            pointer-events: none;
+            transition: opacity 0.32s var(--ease-liquid), transform 0.38s var(--ease-spring), box-shadow 0.3s var(--ease-liquid);
+            will-change: transform, opacity;
+        }
+        #scroll-top-btn.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+        #scroll-top-btn:active {
+            transform: scale(0.92);
+        }
+
         .bottom-nav {
             position: fixed;
             bottom: 22px;
@@ -735,6 +843,12 @@
                     </div>
                     <span>Honor Of Kings</span>
                 </div>
+                <div class="cat-card ripple-target" onclick="showView('ff-prices')">
+                    <div class="smart-icon-ring">
+                        <img src="https://i.ibb.co/spWTdf40/05e55d6dd73173f755ab5fde46e98b16.jpg" alt="FreeFire">
+                    </div>
+                    <span>FreeFire</span>
+                </div>
             </div>
         </div>
 
@@ -751,14 +865,8 @@
                     </div>
                 </div>
             </div>
-            <div class="price-list-container" id="mlbb-container">
-                <div class="price-card ripple-target" style="grid-column: span 2;" onclick="selectItemAndGoPayment('MLBB Weekly Pass', getPrice('mlbb_wp', '6,550 Ks'))">
-                    <img src="https://i.ibb.co/rnJZC3H/file-000000002d4471faaf3a21cca0e5c27d.png" alt="WP" style="width: 62px !important; height: 62px !important;">
-                    <div class="p-amt">Weekly Pass</div>
-                    <div class="p-cost" id="price-mlbb_wp" style="font-size: 14px;">6,550 Ks</div>
-                </div>
-            </div>
-            <a href="https://t.me/KinnaraMarket_bot" target="_blank" class="bot-link-btn ripple-target">
+            <div class="price-list-container" id="mlbb-container"></div>
+            <a href="https://t.me/KinnaraMarket_bot?text=Other%20Amount%20%E1%80%99%E1%80%B1%E1%80%B8%E1%80%81%E1%80%BB%E1%80%84%E1%80%BA%E1%80%95%E1%80%AB%E1%80%9E%E1%80%8A%E1%80%B9%20(MLBB)" target="_blank" class="bot-link-btn ripple-target">
                 Other Amount Bot ကိုမေးရန် <span>[နှိပ်ပါ]</span>
             </a>
         </div>
@@ -777,12 +885,12 @@
                 </div>
             </div>
             <div class="price-list-container" id="pubg-container"></div>
-            <a href="https://t.me/KinnaraMarket_bot" target="_blank" class="bot-link-btn ripple-target">
+            <a href="https://t.me/KinnaraMarket_bot?text=Other%20Amount%20%26%20Game%20Pass%20%E1%80%99%E1%80%B1%E1%80%B8%E1%80%81%E1%80%BB%E1%80%84%E1%80%BA%E1%80%95%E1%80%AB%E1%80%9E%E1%80%8A%E1%80%B9%20(PUBG)" target="_blank" class="bot-link-btn ripple-target">
                 Other Amount & Game Pass Bot ကိုမေးရန် <span>[နှိပ်ပါ]</span>
             </a>
         </div>
 
-        <!-- HOK PRICES (NEW) -->
+        <!-- HOK PRICES -->
         <div id="hok-prices" class="home-view">
             <div class="back-btn ripple-target" onclick="showView('home-main')"><i class="fa-solid fa-arrow-left"></i> နောက်သို့</div>
             <div class="midnight-black-title">Honor Of Kings Tokens</div>
@@ -796,7 +904,26 @@
                 </div>
             </div>
             <div class="price-list-container" id="hok-container"></div>
-            <a href="https://t.me/KinnaraMarket_bot" target="_blank" class="bot-link-btn ripple-target">
+            <a href="https://t.me/KinnaraMarket_bot?text=Other%20Amount%20%E1%80%99%E1%80%B1%E1%80%B8%E1%80%81%E1%80%BB%E1%80%84%E1%80%BA%E1%80%95%E1%80%AB%E1%80%9E%E1%80%8A%E1%80%B9%20(HOK)" target="_blank" class="bot-link-btn ripple-target">
+                Other Amount Bot ကိုမေးရန် <span>[နှိပ်ပါ]</span>
+            </a>
+        </div>
+
+        <!-- FREEFIRE PRICES -->
+        <div id="ff-prices" class="home-view">
+            <div class="back-btn ripple-target" onclick="showView('home-main')"><i class="fa-solid fa-arrow-left"></i> နောက်သို့</div>
+            <div class="midnight-black-title">FreeFire Diamonds</div>
+            <div class="danger-note-block">
+                <i class="fa-solid fa-triangle-exclamation" style="color: var(--neon-red); font-size: 16px; margin-top: 2px;"></i> 
+                <div>
+                    <span style="color: #f1f5f9;">Note: FreeFire Dia ဝယ်ယူသည့်အခါ မိမိ In Game ID ကို Description တွင် ရေးပြီးပို့ပေးရန်!</span>
+                    <div style="margin-top: 10px; color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 8px;">
+                        <i class="fa-solid fa-hourglass-half" style="color: #ffd60a; animation: pulseTime 1.5s infinite;"></i> ကြာချိန်: 10 မိနစ်ကနေ 20 မိနစ်ကြား
+                    </div>
+                </div>
+            </div>
+            <div class="price-list-container" id="ff-container"></div>
+            <a href="https://t.me/KinnaraMarket_bot?text=Other%20Amount%20%E1%80%99%E1%80%B1%E1%80%B8%E1%80%81%E1%80%BB%E1%80%84%E1%80%BA%E1%80%95%E1%80%AB%E1%80%9E%E1%80%8A%E1%80%B9%20(FreeFire)" target="_blank" class="bot-link-btn ripple-target">
                 Other Amount Bot ကိုမေးရန် <span>[နှိပ်ပါ]</span>
             </a>
         </div>
@@ -870,7 +997,7 @@
         </div>
 
         <!-- အရေးကြီးမှတ်ချက် -->
-        <div id="critical-payment-note" style="background: linear-gradient(145deg, rgba(255, 69, 58, 0.16), rgba(14, 19, 32, 0.68)); backdrop-filter: blur(22px) saturate(175%); -webkit-backdrop-filter: blur(22px) saturate(175%); border: 1px solid rgba(255, 69, 58, 0.34); padding: 20px; border-radius: 24px; margin: 18px 0 22px; box-shadow: var(--glass-shadow), var(--glass-highlight);">
+        <div id="critical-payment-note" style="background: linear-gradient(145deg, rgba(255, 69, 58, 0.16), rgba(14, 19, 32, 0.68)); backdrop-filter: blur(22px) saturate(175%); -webkit-backdrop-filter: blur(22px) saturate(175%); border: 1px solid rgba(255, 69, 58, 0.45); padding: 20px; border-radius: 24px; margin: 18px 0 22px; box-shadow: 0 10px 32px rgba(255, 69, 58, 0.15), var(--glass-highlight);">
             <div style="display: flex; gap: 10px; margin-bottom: 12px; align-items: center;">
                 <i class="fa-solid fa-triangle-exclamation" style="color: var(--neon-red); font-size: 18px;"></i>
                 <span style="color: #fff; font-weight: 700; font-size: 14px;">အရေးကြီးမှတ်ချက်</span>
@@ -879,7 +1006,7 @@
                 <li>ပြေစာပို့ရာတွင် ဝယ်ယူမည့် Game ၏ အချက်အလက် (ID/Server ID) တွဲပို့ပါ။</li>
                 <li>ငွေလွှဲမှတ်ချက်တွင် "Shop" ဟုသာ ရေးပါ။ အခြားစာများရေးပါက လက်ခံမည်မဟုတ်ပါ။</li>
             </ul>
-            <div style="background: rgba(255, 69, 58, 0.18); padding: 11px; border-radius: 14px; text-align: center; border: 1px solid rgba(255, 69, 58, 0.28);">
+            <div style="background: rgba(255, 69, 58, 0.22); padding: 11px; border-radius: 14px; text-align: center; border: 1px solid rgba(255, 69, 58, 0.4);">
                 <span style="color: #ff8a80; font-size: 13px; font-weight: 800;">ငွေအပြည့်လွှဲမှသာ ဝယ်ယူသည့် Items ရောက်မည်!</span>
             </div>
         </div>
@@ -937,6 +1064,11 @@
         </a>
     </main>
 
+    <!-- SCROLL TO TOP FAB BUTTON -->
+    <button type="button" id="scroll-top-btn" onclick="scrollToTopSmooth()" aria-label="Scroll to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
     <!-- BOTTOM NAV -->
     <nav class="bottom-nav">
         <div class="nav-pill-indicator" id="nav-pill"></div>
@@ -964,50 +1096,6 @@
         const navPill = document.getElementById('nav-pill');
 
         let selectedItems = [];
-        let sheetPrices = {};
-
-        // GOOGLE SHEET DYNAMIC PRICE FETCH
-        const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSBn9jmllotJqVehwCrjraUzV5lHKUt1fDTjAMEFFGAbAsGdiZlFLbFeAo2UwMF0_tiZeBwiKjEpjup/pub?output=csv';
-
-        async function fetchSheetPrices() {
-            try {
-                const response = await fetch(CSV_URL);
-                if (!response.ok) return;
-                const csvData = await response.text();
-                const lines = csvData.split('\n');
-                sheetPrices = {};
-                for (let i = 1; i < lines.length; i++) {
-                    const row = lines[i].split(',');
-                    if (row.length >= 3) {
-                        const key = row[0].trim().toLowerCase();
-                        const price = row[2].trim().replace(/[^0-9]/g, '');
-                        if (key && price) {
-                            sheetPrices[key] = parseInt(price, 10);
-                        }
-                    }
-                }
-                updateUIWithSheetPrices();
-            } catch (err) {
-                console.log("Sheet fetch error:", err);
-            }
-        }
-
-        function getPrice(key, fallbackText) {
-            const cleanKey = key.toLowerCase();
-            if (sheetPrices[cleanKey]) {
-                return formatKs(sheetPrices[cleanKey]);
-            }
-            return fallbackText;
-        }
-
-        function updateUIWithSheetPrices() {
-            Object.keys(sheetPrices).forEach(key => {
-                const el = document.getElementById('price-' + key);
-                if (el) {
-                    el.innerText = formatKs(sheetPrices[key]);
-                }
-            });
-        }
 
         function parsePriceNumber(priceStr) {
             const cleaned = String(priceStr).replace(/[^0-9]/g, '');
@@ -1016,6 +1104,11 @@
 
         function formatKs(num) {
             return Number(num || 0).toLocaleString('en-US') + ' Ks';
+        }
+
+        function add300(priceStr) {
+            const base = parsePriceNumber(priceStr);
+            return formatKs(base + 300);
         }
 
         function selectItemAndGoPayment(name, costText) {
@@ -1149,84 +1242,194 @@
         }
 
         function populateLists() {
-            // MLBB LIST
-            const mlbbPrices = [
-                { k: "mlbb_86", d: "86", p: "5,400" }, { k: "mlbb_172", d: "172", p: "10,900" },
-                { k: "mlbb_257", d: "257", p: "15,700" }, { k: "mlbb_343", d: "343", p: "21,500" }, { k: "mlbb_429", d: "429", p: "26,450" },
-                { k: "mlbb_515", d: "515", p: "31,850" }, { k: "mlbb_600", d: "600", p: "36,700" }, { k: "mlbb_706", d: "706", p: "42,550" },
-                { k: "mlbb_878", d: "878", p: "53,300" }, { k: "mlbb_963", d: "963", p: "58,200" }
+            // 1. MLBB DATA (All prices +300 Ks added)
+            const mlbbWeeklyPass = {
+                name: "Weekly Pass",
+                p: add300("6,550"),
+                img: "https://i.ibb.co/rnJZC3H/file-000000002d4471faaf3a21cca0e5c27d.png"
+            };
+
+            const mlbbOtherPasses = [
+                { name: "Weekly Elite Bundle", p: add300("4,350"), img: "https://i.ibb.co/43V2GmN/Screenshot-2026-12-01-16-09-20-197-com-mobile-legends-1796118009200edit.jpg" },
+                { name: "Monthly Epic Bundle", p: add300("21,750"), img: "https://i.ibb.co/43V2GmN/Screenshot-2026-12-01-16-09-20-197-com-mobile-legends-1796118009200edit.jpg" },
+                { name: "Twilight Pass", p: add300("44,600"), img: "https://i.ibb.co/gbqLZDf9/01-JED346-YHR0-Z1-YVSG81-DEMFYQ.png" }
             ];
-            document.getElementById('mlbb-container').innerHTML += mlbbPrices.map(item => `
-                <div class="price-card ripple-target" onclick="selectItemAndGoPayment('MLBB Dia ${item.d}', getPrice('${item.k}', '${item.p} Ks'))">
-                    <img src="https://i.ibb.co/PsgwwtMg/file-00000000d23471fabfdffe8f6a1ae135.png" alt="Dia">
-                    <div class="p-amt">Dia ${item.d}</div>
-                    <div class="p-cost" id="price-${item.k}">${item.p} Ks</div>
+
+            const mlbb2xDia = [
+                { label: "50 2x", p: add300("4,360") },
+                { label: "150 2x", p: add300("12,950") },
+                { label: "250 2x", p: add300("20,850") },
+                { label: "500 2x", p: add300("42,850") }
+            ];
+            const mlbb2xImg = "https://i.ibb.co/1G6x83MX/01-K66-C31-M36-GYMEM0-YDPSST5-KA.png";
+
+            const mlbbNormalDia = [
+                { d: "86", p: add300("6,850") },
+                { d: "172", p: add300("13,550") },
+                { d: "257", p: add300("19,750") },
+                { d: "343", p: add300("26,600") },
+                { d: "429", p: add300("33,300") },
+                { d: "514", p: add300("39,500") },
+                { d: "600", p: add300("46,350") },
+                { d: "706", p: add300("53,300") },
+                { d: "878", p: add300("66,850") },
+                { d: "963", p: add300("73,050") },
+                { d: "1049", p: add300("79,850") },
+                { d: "1135", p: add300("86,600") },
+                { d: "1412", p: add300("106,600") },
+                { d: "2195", p: add300("161,150") },
+                { d: "3688", p: add300("268,800") },
+                { d: "5100", p: add300("375,350") },
+                { d: "5532", p: add300("405,450") },
+                { d: "9288", p: add300("673,700") }
+            ];
+            const mlbbNormalImg = "https://i.ibb.co/PsgwwtMg/file-00000000d23471fabfdffe8f6a1ae135.png";
+
+            let mlbbHTML = `
+                <div class="section-divider div-pass">Weekly & Bundle Passes</div>
+                <div class="price-card ripple-target tier-pass" style="grid-column: span 2;" onclick="selectItemAndGoPayment('MLBB ${mlbbWeeklyPass.name}', '${mlbbWeeklyPass.p}')">
+                    <img src="${mlbbWeeklyPass.img}" alt="WP" style="width: 62px !important; height: 62px !important;">
+                    <div class="p-amt">${mlbbWeeklyPass.name}</div>
+                    <div class="p-cost" style="font-size: 14px;">${mlbbWeeklyPass.p}</div>
+                </div>
+            `;
+
+            mlbbHTML += mlbbOtherPasses.map(item => `
+                <div class="price-card ripple-target tier-pass" onclick="selectItemAndGoPayment('MLBB ${item.name}', '${item.p}')">
+                    <img src="${item.img}" alt="${item.name}">
+                    <div class="p-amt">${item.name}</div>
+                    <div class="p-cost">${item.p}</div>
                 </div>
             `).join('');
 
-            // PUBG LIST
+            mlbbHTML += `<div class="section-divider div-2x">2x Diamonds</div>`;
+            mlbbHTML += mlbb2xDia.map(item => `
+                <div class="price-card ripple-target tier-2x" onclick="selectItemAndGoPayment('MLBB ${item.label}', '${item.p}')">
+                    <img src="${mlbb2xImg}" alt="${item.label}">
+                    <div class="p-amt">${item.label}</div>
+                    <div class="p-cost">${item.p}</div>
+                </div>
+            `).join('');
+
+            mlbbHTML += `<div class="section-divider div-normal">Normal Diamonds</div>`;
+            mlbbHTML += mlbbNormalDia.map(item => `
+                <div class="price-card ripple-target tier-normal" onclick="selectItemAndGoPayment('MLBB 💎 ${item.d}', '${item.p}')">
+                    <img src="${mlbbNormalImg}" alt="Dia">
+                    <div class="p-amt">💎 ${item.d}</div>
+                    <div class="p-cost">${item.p}</div>
+                </div>
+            `).join('');
+
+            document.getElementById('mlbb-container').innerHTML = mlbbHTML;
+
+            // 2. PUBG LIST (+300 Ks each)
             const pubgPrices = [
-                { k: "pubg_60", u: "60", p: "4,400" }, { k: "pubg_120", u: "120", p: "8,600" }, { k: "pubg_180", u: "180", p: "12,900" },
-                { k: "pubg_325", u: "325", p: "21,000" }, { k: "pubg_385", u: "385", p: "25,200" }, { k: "pubg_445", u: "445", p: "28,300" },
-                { k: "pubg_660", u: "660", p: "41,700" }, { k: "pubg_985", u: "985", p: "62,600" }, { k: "pubg_1320", u: "1320", p: "83,300" },
-                { k: "pubg_1800", u: "1800", p: "105,800" }
+                { u: "60", p: add300("4,400") },
+                { u: "120", p: add300("8,600") },
+                { u: "180", p: add300("12,900") },
+                { u: "325", p: add300("21,000") },
+                { u: "385", p: add300("25,200") },
+                { u: "445", p: add300("28,300") },
+                { u: "660", p: add300("41,700") },
+                { u: "985", p: add300("62,600") },
+                { u: "1320", p: add300("83,300") },
+                { u: "1800", p: add300("105,800") }
             ];
-            document.getElementById('pubg-container').innerHTML = pubgPrices.map(item => `
-                <div class="price-card ripple-target" onclick="selectItemAndGoPayment('PUBG UC ${item.u}', getPrice('${item.k}', '${item.p} Ks'))">
-                    <img src="https://i.ibb.co/G3Np0HmP/file-0000000036d871faad98d3f3c563bcf1.png" alt="UC">
-                    <div class="p-amt">UC ${item.u}</div>
-                    <div class="p-cost" id="price-${item.k}">${item.p} Ks</div>
-                </div>
-            `).join('');
 
-            // HOK LIST (HONOR OF KINGS)
+            document.getElementById('pubg-container').innerHTML =
+                `<div class="section-divider div-normal">PUBG Mobile UC</div>` +
+                pubgPrices.map(item => `
+                    <div class="price-card ripple-target tier-normal" onclick="selectItemAndGoPayment('PUBG UC ${item.u}', '${item.p}')">
+                        <img src="https://i.ibb.co/G3Np0HmP/file-0000000036d871faad98d3f3c563bcf1.png" alt="UC">
+                        <div class="p-amt">UC ${item.u}</div>
+                        <div class="p-cost">${item.p}</div>
+                    </div>
+                `).join('');
+
+            // 3. HOK LIST (+300 Ks each)
             const hokSpecial = [
-                { k: "hok_weekly", n: "Weekly card", p: "5,800", img: "https://i.ibb.co/4RT1BJf6/01-KV63-RTZGMAQJFXPQGBGPDKA4.webp" },
-                { k: "hok_weekly_plus", n: "Weekly plus", p: "16,300", img: "https://i.ibb.co/wFT5CNLJ/01-KV63-ST80-T8-E398-JDNVCB8-D48.webp" },
-                { k: "hok_prem_purchase", n: "Premium Purchase", p: "6,600", img: "https://i.ibb.co/rRg0spcF/01-KV64-VPTNDN23-X49-ERRAR1-VDY.webp" },
-                { k: "hok_honor_point", n: "Honor Point", p: "1,800", img: "https://i.ibb.co/XPj9NyK/01-KV64-SESWR82-JGB0-Y0-VRRAGNY.webp" },
-                { k: "hok_std_purchase", n: "Standard Purchase", p: "1,800", img: "https://i.ibb.co/QFdcVntR/01-KV64-R8554-XCQ7-JWHDXWSZJ8-C.webp" },
-                { k: "hok_double_token", n: "Double Token Lucky", p: "1,800", img: "https://i.ibb.co/GQZcv75c/01-KV65029-BR6-W6-J8-H1-SJYDSW2-B.webp" }
+                { n: "Weekly card", p: add300("5,800"), img: "https://i.ibb.co/4RT1BJf6/01-KV63-RTZGMAQJFXPQGBGPDKA4.webp" },
+                { n: "Weekly plus", p: add300("16,300"), img: "https://i.ibb.co/wFT5CNLJ/01-KV63-ST80-T8-E398-JDNVCB8-D48.webp" },
+                { n: "Premium Purchase", p: add300("6,600"), img: "https://i.ibb.co/rRg0spcF/01-KV64-VPTNDN23-X49-ERRAR1-VDY.webp" },
+                { n: "Honor Point", p: add300("1,800"), img: "https://i.ibb.co/XPj9NyK/01-KV64-SESWR82-JGB0-Y0-VRRAGNY.webp" },
+                { n: "Standard Purchase", p: add300("1,800"), img: "https://i.ibb.co/QFdcVntR/01-KV64-R8554-XCQ7-JWHDXWSZJ8-C.webp" },
+                { n: "Double Token Lucky", p: add300("1,800"), img: "https://i.ibb.co/GQZcv75c/01-KV65029-BR6-W6-J8-H1-SJYDSW2-B.webp" }
             ];
 
             const hokTokens = [
-                { k: "hok_16", t: "16 Tokens", p: "1,000" },
-                { k: "hok_80", t: "80 Tokens", p: "4,800" },
-                { k: "hok_240", t: "240 Tokens", p: "14,500" },
-                { k: "hok_400", t: "400 Tokens", p: "24,000" },
-                { k: "hok_560", t: "560 Tokens", p: "33,500" },
-                { k: "hok_830", t: "830 Tokens", p: "49,000" },
-                { k: "hok_1245", t: "1245 Tokens", p: "73,000" },
-                { k: "hok_2508", t: "2508 Tokens", p: "146,000" },
-                { k: "hok_4180", t: "4180 Tokens", p: "243,000" },
-                { k: "hok_8360", t: "8360 Tokens", p: "485,000" }
+                { t: "16 Tokens", p: add300("1,000") },
+                { t: "80 Tokens", p: add300("4,800") },
+                { t: "240 Tokens", p: add300("14,500") },
+                { t: "400 Tokens", p: add300("24,000") },
+                { t: "560 Tokens", p: add300("33,500") },
+                { t: "830 Tokens", p: add300("49,000") },
+                { t: "1245 Tokens", p: add300("73,000") },
+                { t: "2508 Tokens", p: add300("146,000") },
+                { t: "4180 Tokens", p: add300("243,000") },
+                { t: "8360 Tokens", p: add300("485,000") }
             ];
-
             const hokCommonImg = "https://i.ibb.co/GQSPFZ4F/01-JGJ6-RF64-PXXTT7181-YTWTV29.png";
 
-            let hokHTML = hokSpecial.map(item => `
-                <div class="price-card ripple-target" onclick="selectItemAndGoPayment('HOK ${item.n}', getPrice('${item.k}', '${item.p} Ks'))">
+            let hokHTML = `<div class="section-divider div-special">HOK Cards & Bundles</div>`;
+            hokHTML += hokSpecial.map(item => `
+                <div class="price-card ripple-target tier-special" onclick="selectItemAndGoPayment('HOK ${item.n}', '${item.p}')">
                     <img src="${item.img}" alt="${item.n}">
                     <div class="p-amt">${item.n}</div>
-                    <div class="p-cost" id="price-${item.k}">${item.p} Ks</div>
+                    <div class="p-cost">${item.p}</div>
                 </div>
             `).join('');
 
+            hokHTML += `<div class="section-divider div-normal">HOK Tokens</div>`;
             hokHTML += hokTokens.map(item => `
-                <div class="price-card ripple-target" onclick="selectItemAndGoPayment('HOK ${item.t}', getPrice('${item.k}', '${item.p} Ks'))">
+                <div class="price-card ripple-target tier-normal" onclick="selectItemAndGoPayment('HOK ${item.t}', '${item.p}')">
                     <img src="${hokCommonImg}" alt="${item.t}">
                     <div class="p-amt">${item.t}</div>
-                    <div class="p-cost" id="price-${item.k}">${item.p} Ks</div>
+                    <div class="p-cost">${item.p}</div>
                 </div>
             `).join('');
 
             document.getElementById('hok-container').innerHTML = hokHTML;
+
+            // 4. FREEFIRE DIAMONDS (+300 Ks each)
+            const ffDiamonds = [
+                { d: "100", p: add300("4,800") },
+                { d: "210", p: add300("9,350") },
+                { d: "420", p: add300("18,500") },
+                { d: "530", p: add300("23,350") },
+                { d: "1,080", p: add300("46,800") },
+                { d: "2,200", p: add300("91,200") },
+                { d: "4,400", p: add300("182,200") }
+            ];
+            const ffImg = "https://i.ibb.co/Qjn6J1q8/01-KQP8-RXP8-KW3-B72-Y6-E65-Q0-G8-J.png";
+
+            document.getElementById('ff-container').innerHTML =
+                `<div class="section-divider div-normal">FreeFire Diamonds</div>` +
+                ffDiamonds.map(item => `
+                    <div class="price-card ripple-target tier-normal" onclick="selectItemAndGoPayment('FreeFire Dia ${item.d}', '${item.p}')">
+                        <img src="${ffImg}" alt="FF Dia">
+                        <div class="p-amt">Diamonds ${item.d}</div>
+                        <div class="p-cost">${item.p}</div>
+                    </div>
+                `).join('');
         }
+
+        function scrollToTopSmooth() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('scroll', function() {
+            const scrollBtn = document.getElementById('scroll-top-btn');
+            if (!scrollBtn) return;
+            if (window.scrollY > 260) {
+                scrollBtn.classList.add('visible');
+            } else {
+                scrollBtn.classList.remove('visible');
+            }
+        }, { passive: true });
 
         window.onload = function() {
             populateLists();
             renderSelectedItems();
-            fetchSheetPrices();
 
             const modal = document.getElementById('ads-modal');
             const adsBtn = document.getElementById('ads-btn');
@@ -1236,7 +1439,7 @@
                 modal.style.pointerEvents = 'auto';
                 modal.firstElementChild.style.transform = 'scale(1)';
                 
-                let timeLeft = 3; // 3 Seconds Ads
+                let timeLeft = 3;
                 const timer = setInterval(() => {
                     timeLeft--;
                     if (timeLeft > 0) {
@@ -1308,9 +1511,14 @@
         }
 
         async function sendToTelegram() {
-            const BOT_TOKEN = '8666396262:AAE9E39Td3mLkQTD7EvbDPGPrynAiFJIfsY'; 
-            const OWNER_CHAT_ID = '2006437268'; 
+            const BOT_TOKEN = '8666396262:AAE9E39Td3mLkQTD7EvbDPGPrynAiFJIfsY';
             
+            // Shared Access Chat IDs for Owner & Admin (@CEO_ALINA)
+            const STAFF_CHAT_IDS = [
+    '2006437268',              // Owner Chat ID
+    '7957640470'               // @CEO_ALINA Chat ID
+].filter(id => id && !id.startsWith('CEO_ALINA_CHAT_ID'));
+
             const userDescription = document.getElementById('user-info').value.trim();
 
             if (!userDescription) {
@@ -1343,27 +1551,33 @@
                 ]
             };
 
-            const formDataOwner = new FormData();
-            formDataOwner.append('chat_id', OWNER_CHAT_ID);
-            formDataOwner.append('photo', fileInput.files[0]);
-            formDataOwner.append('caption', adminCaption);
-            formDataOwner.append('reply_markup', JSON.stringify(replyMarkup)); 
+            const receiptFile = fileInput.files[0];
 
             try {
-                const responseOwner = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
-                    method: 'POST',
-                    body: formDataOwner
-                });
+                const staffResults = await Promise.all(STAFF_CHAT_IDS.map(async (chatId) => {
+                    const fd = new FormData();
+                    fd.append('chat_id', chatId);
+                    fd.append('photo', receiptFile);
+                    fd.append('caption', adminCaption);
+                    fd.append('reply_markup', JSON.stringify(replyMarkup));
+                    const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
+                        method: 'POST',
+                        body: fd
+                    });
+                    return res.ok;
+                }));
 
-                if (responseOwner.ok) {
-                    if (tgUserId && tgUserId != OWNER_CHAT_ID) {
+                const anySent = staffResults.some(Boolean);
+
+                if (anySent) {
+                    if (tgUserId && !STAFF_CHAT_IDS.includes(String(tgUserId))) {
                         const customerCaption = `✅ Admin မှ ငွေစစ်ပေးပါမည်။ စောင့်ဆိုင်းပေးပါ။\n\n🛍 သင်ဝယ်ယူထားသော အကြောင်းအရာ:\n${itemsSummary}${userDescription}\n\n🕒 အချိန်: ${currentTime}\n👤 Customer Name: ${tgUserName}`;
 
                         const formDataCustomer = new FormData();
                         formDataCustomer.append('chat_id', tgUserId);
-                        formDataCustomer.append('photo', fileInput.files[0]);
+                        formDataCustomer.append('photo', receiptFile);
                         formDataCustomer.append('caption', customerCaption);
-                        
+
                         fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
                             method: 'POST',
                             body: formDataCustomer
@@ -1390,3 +1604,4 @@
     </script>
 </body>
 </html>
+```
